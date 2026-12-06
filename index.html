@@ -347,7 +347,7 @@ const DAY_PLANS = [
       { type:'attr', time:'17:55–18:55', id:'japon', move:'🚶 7 min a pé (Opcional pago)', todo:'Opcional caso queiram emendar o jardim japonês logo após o Planetário (+R$ 168 casal).' },
       { type:'meal', time:'18:05–18:55', period:'🍦 Parada Doce Obrigatória', move:'🚶 15 min a pé voltando p/ Palermo Soho', defaultId:'rapanui', options:['rapanui','vinnies'] },
       { type:'pause', time:'19:00–20:15', move:'🚶 8 min a pé até o apê', title:'🚿 Banho rápido e descanso antes de jantar', todo:'Se arrumar com calma — os restaurantes ficam a 7–12 min caminhando.' },
-      { type:'meal', time:'20:30–22:30', period:'🌙 Jantar de Boas-Vindas (a pé)', move:'🚶 7 a 12 min a pé do apê', defaultId:'preferido', options:['preferido','maravilla','nico','lodejesus'] }
+      { type:'meal', time:'20:30–22:30', period:'🌙 Jantar de Boas-Vindas (a pé)', move:'🚶 7 a 12 min a pé do apê', defaultId:'nico', options:['nico','preferido','maravilla','lodejesus'] }
     ]
   },
   {
@@ -414,16 +414,16 @@ const DAY_PLANS = [
   },
   {
     id: 6, title: 'Dia 6 · Qua 16/12', subtitle: 'Centro Histórico + Puerto Madero', color: '#0891b2',
-    metro: 'Linha D → Tribunales (Colón) / Catedral (Plaza de Mayo) → Linha E → Correo Central (CCK/Madero).',
-    alert: 'Quarta é o 1º dia útil em que Casa Rosada e Palacio Libertad (CCK) abrem juntos! Se quiserem trocar algum museu pago para quarta (MALBA 50% off / MAMBA grátis), hoje dá desconto.',
+    metro: 'Linha D → Catedral (Galerías Pacífico / Plaza de Mayo) → Linha E → Correo Central (CCK/Madero).',
+    alert: 'Sem Teatro Colón, a manhã fica super tranquila! Quarta abre Casa Rosada e CCK juntos (e MALBA 50% off / MAMBA grátis caso queiram ajustar).',
     slots: [
-      { type:'attr', time:'10:30–11:45', id:'colon', move:'🚇 Linha D Plaza Italia → Tribunales (15 min)', todo:'Visita guiada pelo Foyer, Galeria de Bustos, Salão Dourado e Sala Principal (comprar antes!).' },
-      { type:'attr', time:'11:55–12:50', id:'rosada', move:'🚶 12 min passando por Galerías Pacífico → Plaza de Mayo', todo:'Olhar a cúpula pintada das Galerías Pacífico, Plaza de Mayo, Catedral e Cabildo (e depois o Museu Casa Rosada).' },
+      { type:'attr', time:'10:30–11:15', id:'colon', move:'🚇 Linha D → Tribunales (Opcional desmarcado)', todo:'Desmarcado por escolha de vocês (pode ver apenas o prédio por fora na praça).' },
+      { type:'attr', time:'10:30–12:45', id:'rosada', move:'🚇 Linha D Plaza Italia → Catedral (18 min)', todo:'Passear pela cúpula das Galerías Pacífico, Plaza de Mayo, Catedral, Cabildo e Museu Casa Rosada.' },
       { type:'meal', time:'13:00–14:25', period:'🥩 Almoço no Centro', move:'🚶 8–10 min a pé no Centro', defaultId:'santos', options:['santos','nacional','campaso'] },
       { type:'meal', time:'14:35–15:30', period:'☕ Lanche Histórico (Paulín ou Tortoni)', move:'🚶 5–8 min a pé', defaultId:'paulin', options:['paulin','guerrin'] },
       { type:'attr', time:'16:00–18:45', id:'cck', move:'🚇/🚶 até Sarmiento 151 (Correo Central)', todo:'Subir ao mirante da cúpula do Palacio Libertad (CCK) às 16h e cruzar a Puente de la Mujer ao entardecer até a Reserva Ecológica.' },
       { type:'attr', time:'16:00–17:30', id:'barolo', move:'🚶 8 min até Av. de Mayo 1370 (Opcional pago)', todo:'Alternativa ao CCK caso queiram o tour pago no farol do Palacio Barolo (+R$ 500 casal).' },
-      { type:'meal', time:'20:15–22:00', period:'🌙 Jantar de volta em Palermo', move:'🚇 Linha E Correo Central → Catedral → D Plaza Italia', defaultId:'nico', options:['nico','cuatro','maravilla','bilbao'] }
+      { type:'meal', time:'20:15–22:00', period:'🌙 Jantar de volta em Palermo', move:'🚇 Linha E Correo Central → Catedral → D Plaza Italia', defaultId:'cuatro', options:['cuatro','maravilla','nico','bilbao'] }
     ]
   },
   {
@@ -467,9 +467,9 @@ const DAY_PLANS = [
 // USER STATE (default locked cleanly right around R$ 7.000!)
 const DEFAULT_ATTR_ON = new Set([
   'botanico','rosedal','planetario','evita','tigre','puerto_frutos','feria_st','macba','mhn',
-  'ateneo','cemiterio','aguas','biblioteca','floralis','malba','mnba','mnad','xul','obelisco','colon','rosada','cck',
+  'ateneo','cemiterio','aguas','biblioteca','floralis','malba','mnba','mnad','xul','obelisco','rosada','cck',
   'colonia','larreta','sarmiento','yrurtia','caminito','usina'
-]); // Notice: japon, mamba, zanjon, fernandez, ccr, barolo, river start OFF by default to stay <= R$ 7.000!
+]); // Notice: colon, japon, mamba, zanjon, fernandez, ccr, barolo, river start OFF by default!
 
 let state = {
   mainTab: 'planner',
@@ -497,7 +497,7 @@ initDefaultMeals();
 // Persist user tweaks safely
 (function loadSaved() {
   try {
-    const raw = JSON.parse(localStorage.getItem('ba_planner_v3') || 'null');
+    const raw = JSON.parse(localStorage.getItem('ba_planner_v4') || 'null');
     if (raw) {
       if (raw.attrEnabled) state.attrEnabled = new Set(raw.attrEnabled);
       if (raw.mealChoices) state.mealChoices = { ...state.mealChoices, ...raw.mealChoices };
@@ -508,7 +508,7 @@ initDefaultMeals();
 
 function saveState() {
   try {
-    localStorage.setItem('ba_planner_v3', JSON.stringify({
+    localStorage.setItem('ba_planner_v4', JSON.stringify({
       attrEnabled: [...state.attrEnabled],
       mealChoices: state.mealChoices,
       checks: state.checks
@@ -1111,7 +1111,7 @@ function renderActionsTab() {
     {
       title: '📅 2. Reservar Mesa / Horário Grátis Antes',
       items: [
-        { id:'r1', text:'El Preferido de Palermo (Sexta 11/12 à noite · elpreferido.meitre.com)', req: Object.values(state.mealChoices).includes('preferido') },
+        { id:'r1', text:'🤔 A decidir: El Preferido de Palermo (se forem, reservar em elpreferido.meitre.com)', req: true },
         { id:'r2', text:'Ness em Núñez (Sexta 18/12 · nessbsas.com)', req: Object.values(state.mealChoices).includes('ness') },
         { id:'r3', text:'The Hole Bar (Armenia 1743 · Sexta 18/12 em theholeba.com / Meitre)', req: Object.values(state.mealChoices).includes('thehole') }
       ]
