@@ -58,6 +58,7 @@
           <button onclick="switchMainTab('planner')" id="mtab-planner" class="main-tab px-3.5 py-2 rounded-lg text-xs font-bold border transition">📅 Planejador Dia a Dia</button>
           <button onclick="switchMainTab('map')" id="mtab-map" class="main-tab px-3.5 py-2 rounded-lg text-xs font-bold border transition">🗺️ Mapa &amp; Metrô</button>
           <button onclick="switchMainTab('curation')" id="mtab-curation" class="main-tab px-3.5 py-2 rounded-lg text-xs font-bold border transition">🍽️ Sua Curadoria &amp; Happy Hour</button>
+          <button onclick="switchMainTab('duogourmet')" id="mtab-duogourmet" class="main-tab px-3.5 py-2 rounded-lg text-xs font-bold border transition">🍷 Duo Gourmet x Distância</button>
           <button onclick="switchMainTab('actions')" id="mtab-actions" class="main-tab px-3.5 py-2 rounded-lg text-xs font-bold border transition">✅ Comprar Antes &amp; Wanderlog</button>
         </div>
         <button onclick="resetAllDecisions()" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] transition">↺ Restaurar Padrão R$ 7k</button>
@@ -219,6 +220,79 @@
         </div>
         <textarea id="wanderlog-prompt-box" readonly rows="10"
           class="w-full p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-mono text-xs"></textarea>
+      </div>
+    </section>
+
+    <!-- TAB 5: DUO GOURMET x DISTÂNCIA DO APÊ -->
+    <section id="view-duogourmet" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border border-[var(--border)] bg-[var(--accent)]">🍷 Benefício Banco Inter / Duo Gourmet</span>
+              <span class="text-xs text-[var(--muted-foreground)]">Origem: <strong class="text-[var(--foreground)]">Gurruchaga 2440, Palermo</strong> (-34.5884, -58.4237)</span>
+            </div>
+            <h2 class="text-lg font-bold text-[var(--foreground)]">Restaurantes Duo Gourmet em Buenos Aires × Distância do Apê</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Distâncias em linha reta (Haversine) multiplicadas por fator urbano (~1,25× pelas quadras) para estimar a caminhada real (~4,5 km/h).
+              Na prática: <strong class="text-[var(--foreground)]">9 parceiros (7 restaurantes 2×1 + 2 experiências) ficam a menos de 15 minutos a pé de casa</strong> — ótima carta na manga já que o <em>El Preferido</em> segue em aberto!
+            </p>
+          </div>
+          <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs space-y-1 max-w-md">
+            <div class="font-bold text-[var(--foreground)]">⚠️ Regras essenciais antes de ir</div>
+            <p class="text-[var(--muted-foreground)]">
+              • <strong>Restaurantes (2×1):</strong> na compra de 1 prato principal individual, ganha outro de igual ou menor valor (<em>cubierto</em>, bebidas e gorjeta de 10% ficam fora).<br>
+              • <strong>Experiências (-15%):</strong> Fogón Asado, The Argentine Experience e Bodega Gamboa têm até 15% OFF via app.<br>
+              • <strong>Sempre valide no app Duo Gourmet</strong> os dias/turnos ativos na semana da viagem antes de pedir.
+            </p>
+          </div>
+        </div>
+
+        <!-- KPI SUMMARY STRIP -->
+        <div id="duo-kpis" class="grid grid-cols-2 md:grid-cols-4 gap-2.5"></div>
+
+        <!-- FILTERS & SORT -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5 pt-2 border-t border-[var(--border)]">
+          <div id="duo-filters" class="flex flex-wrap gap-1.5"></div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="duo-search" type="text" placeholder="Buscar restaurante, rua ou bairro..."
+              oninput="state.duoQuery=this.value; renderDuoGourmet();"
+              class="px-3 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] w-56" />
+            <select id="duo-sort" onchange="state.duoSort=this.value; renderDuoGourmet();"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+              <option value="dist">📏 Mais perto do apê primeiro</option>
+              <option value="day">📅 Por bairro / encaixe no roteiro</option>
+              <option value="type">🏷️ 2×1 primeiro, Experiências depois</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- CARDS GRID -->
+        <div id="duo-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- COMPACT COMPARISON TABLE -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm space-y-3">
+        <div>
+          <h3 class="text-base font-bold text-[var(--foreground)]">📊 Tabela Comparativa Rápida (Distância × Bairro × Dia Ideal no Roteiro)</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">Compare rapidamente o deslocamento a partir de Gurruchaga 2440 e veja em qual dia do seu roteiro cada casa encaixa melhor.</p>
+        </div>
+        <div class="overflow-x-auto border border-[var(--border)] rounded-xl">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[var(--border)] bg-[var(--accent)] text-[var(--foreground)]">
+                <th class="p-2.5 font-bold">#</th>
+                <th class="p-2.5 font-bold">Estabelecimento</th>
+                <th class="p-2.5 font-bold">Bairro &amp; Endereço</th>
+                <th class="p-2.5 font-bold">Culinária &amp; Benefício</th>
+                <th class="p-2.5 font-bold">Distância Est. (Apê)</th>
+                <th class="p-2.5 font-bold">Acesso</th>
+                <th class="p-2.5 font-bold">Melhor Encaixe no Roteiro</th>
+              </tr>
+            </thead>
+            <tbody id="duo-table-body" class="divide-y divide-[var(--border)] bg-[var(--background)]"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -478,6 +552,9 @@ let state = {
   mapCats: new Set(['home','attr','rest','snack','night']),
   selectedPinId: 'home',
   curFilter: 'all',
+  duoFilter: 'all',
+  duoSort: 'dist',
+  duoQuery: '',
   attrEnabled: new Set(DEFAULT_ATTR_ON),
   mealChoices: {},
   checks: { b1: true, b4: true, b6: true }
@@ -584,7 +661,7 @@ function renderBudgetBar() {
 
 function switchMainTab(tab) {
   state.mainTab = tab;
-  ['planner','map','curation','actions'].forEach(t => {
+  ['planner','map','curation','duogourmet','actions'].forEach(t => {
     const view = document.getElementById(`view-${t}`);
     const btn = document.getElementById(`mtab-${t}`);
     if (t === tab) {
@@ -601,6 +678,7 @@ function switchMainTab(tab) {
   });
   if (tab === 'map') renderFullMap();
   if (tab === 'curation') renderCuration();
+  if (tab === 'duogourmet') renderDuoGourmet();
   if (tab === 'actions') renderActionsTab();
 }
 
@@ -1177,6 +1255,358 @@ function copyWanderlogPrompt() {
   setTimeout(() => { btn.textContent = '📋 Copiar Prompt Atualizado'; }, 2000);
 }
 
+const HOME_COORD = { lat: -34.58840, lng: -58.42370 };
+
+const DUO_GOURMET = [
+  {
+    name: 'Cantón', barrio: 'Palermo Soho', address: 'Guatemala 4778, Palermo',
+    lat: -34.58581, lng: -58.42524, cat: 'chifa', cuisine: 'Culinária Chifa (peruano-chinesa)',
+    benefitType: '2x1', benefitLabel: '2×1 Prato Principal',
+    hoursNote: 'Guia indica Dom (12h30–16h / 19h–23h59) e Seg–Ter (19h–23h). Confirmar no app.',
+    priceNote: 'Ref. s/ desc.: ARS 25.000–45.000/pessoa (~R$ 88–158)',
+    dayFit: 'Dia 1 (11/12), Dia 5 (15/12) ou Dia 8 (18/12) — Palermo a pé',
+    dayOrder: 1
+  },
+  {
+    name: 'Ciro (Palermo)', barrio: 'Palermo Soho', address: 'Guatemala 4798, Palermo',
+    lat: -34.58572, lng: -58.42540, cat: 'pasta', cuisine: 'Italiana contemporânea, massas, café & gelato',
+    benefitType: '2x1', benefitLabel: '2×1 Prato Principal ou Café da Manhã',
+    hoursNote: 'Guia indica Seg–Qua (08h–15h e 15h01–23h59). Confirmar outros dias no app.',
+    priceNote: 'Ref. s/ desc.: ARS 20.000–35.000/pessoa (~R$ 70–123)',
+    dayFit: 'Qualquer dia em Palermo (almoço, café ou jantar a pé)',
+    dayOrder: 1
+  },
+  {
+    name: 'Rebelión', barrio: 'Palermo Soho', address: 'Gurruchaga 1795 (esq. Costa Rica), Palermo',
+    lat: -34.58820, lng: -58.42722, cat: 'contemp', cuisine: 'Cozinha global com toque argentino & terraço',
+    benefitType: '2x1', benefitLabel: '2×1 Prato Principal',
+    hoursNote: 'Na mesma rua do apartamento! Confirmar dias/horários ativos no app.',
+    priceNote: 'Consultar cardápio atualizado no app/local',
+    dayFit: 'Dia 1 (11/12) ou Dia 5 (15/12) — andando pela mesma rua do apê!',
+    dayOrder: 1
+  },
+  {
+    name: 'Parrilla Doña Tota', barrio: 'Palermo Soho', address: 'Costa Rica 4486, Palermo',
+    lat: -34.58965, lng: -58.42831, cat: 'parrilla', cuisine: 'Parrilla tradicional argentina (temática Maradona)',
+    benefitType: '2x1', benefitLabel: '2×1 Prato Principal',
+    hoursNote: 'Guia indica Seg–Dom almoço (12h–17h) e jantar (17h01–23h59). Confirmar no app.',
+    priceNote: 'Ref. s/ desc.: ARS 18.000–32.000/pessoa (~R$ 63–112)',
+    dayFit: 'Dia 1 (11/12) ou Dia 5 (15/12) — ótima opção se pular o El Preferido!',
+    dayOrder: 1
+  },
+  {
+    name: 'Fuego y Vino Cabernet', barrio: 'Palermo Soho', address: 'Jorge Luis Borges 1757 (esq. Pje. Russel), Palermo',
+    lat: -34.58880, lng: -58.42830, cat: 'parrilla', cuisine: 'Parrilla & adega de vinhos (frequentemente jazz/tango às 6ªs)',
+    benefitType: '2x1', benefitLabel: '2×1 Prato Principal',
+    hoursNote: 'Confirmar dias/turnos ativos no app antes de ir.',
+    priceNote: 'Consultar cardápio atualizado no app/local',
+    dayFit: 'Dia 8 (Sex 18/12) antes do The Hole ou Dia 5 (15/12)',
+    dayOrder: 5
+  },
+  {
+    name: 'Jotti', barrio: 'Palermo Soho', address: 'Jorge Luis Borges 1627 (perto da Plaza Serrano), Palermo',
+    lat: -34.58780, lng: -58.42810, cat: 'contemp', cuisine: 'Restaurante de cozinha variada em Palermo Soho',
+    benefitType: '2x1', benefitLabel: '2×1 Prato Principal',
+    hoursNote: 'Confirmar dias/horários ativos no app antes de ir.',
+    priceNote: 'Consultar cardápio atualizado no app/local',
+    dayFit: 'Dia 5 (15/12) ou passeio na Plaza Serrano a pé',
+    dayOrder: 5
+  },
+  {
+    name: 'Fogón Asado', barrio: 'Palermo Soho', address: 'Uriarte 1423 (e Gorriti 3780), Palermo',
+    lat: -34.58880, lng: -58.42870, cat: 'exp', cuisine: 'Asado de autor 9 passos na brasa (Guia Michelin)',
+    benefitType: '15off', benefitLabel: 'Até 15% OFF (Experiência)',
+    hoursNote: 'Exige reserva antecipada com link/código do app Duo Gourmet.',
+    priceNote: 'Menu degustação a partir de ~ARS 131.000/pessoa (~R$ 460) s/ desc.',
+    dayFit: 'Noite especial em Palermo (se quiserem trocar jantar comum)',
+    dayOrder: 5
+  },
+  {
+    name: 'La Baita', barrio: 'Palermo Soho', address: 'Thames 1603, Palermo',
+    lat: -34.58807, lng: -58.43106, cat: 'pasta', cuisine: 'Trattoria italiana (massas artesanais, risotos e pizzas)',
+    benefitType: '2x1', benefitLabel: '2×1 Prato Principal',
+    hoursNote: 'Habitualmente Seg–Dom (12h–16h / 16h01–23h30). Confirmar no app.',
+    priceNote: 'Ref. s/ desc.: ARS 20.000–38.000/pessoa (~R$ 70–133)',
+    dayFit: 'Dia 1 (11/12) ou Dia 5 (15/12) — jantar italiano a pé',
+    dayOrder: 1
+  },
+  {
+    name: 'The Argentine Experience', barrio: 'Palermo Soho / Hollywood', address: 'Gorriti 4832 (entre Armenia e Malabia), Palermo',
+    lat: -34.58880, lng: -58.43120, cat: 'exp', cuisine: 'Jantar interativo (empanadas, chimichurri, carne, mate, alfajor)',
+    benefitType: '15off', benefitLabel: 'Até 15% OFF (Experiência)',
+    hoursNote: 'Exige reserva antecipada via parceiro/app Duo Gourmet.',
+    priceNote: 'Ref. app s/ desc.: ~R$ 580 (s/ vinho) a ~R$ 750 (c/ vinho)/pessoa',
+    dayFit: 'Noite especial em Palermo (a ~12 min a pé do apê)',
+    dayOrder: 5
+  },
+  {
+    name: 'Ammazza Pinsa Romana', barrio: 'Palermo Hollywood', address: 'Honduras 5761, Palermo',
+    lat: -34.58280, lng: -58.43778, cat: 'pasta', cuisine: 'Pinsa romana leve e crocante de longa fermentação',
+    benefitType: '2x1', benefitLabel: '2×1 Prato Principal',
+    hoursNote: 'Confirmar dias/turnos ativos no app antes de ir.',
+    priceNote: 'Consultar cardápio atualizado no app/local',
+    dayFit: 'Noite leve em Palermo Hollywood (caminhada de ~22 min ou Uber curto)',
+    dayOrder: 5
+  },
+  {
+    name: 'Ropvel Bar & Restaurante', barrio: 'Palermo Hollywood', address: 'Bonpland 1515, Palermo',
+    lat: -34.58480, lng: -58.43900, cat: 'contemp', cuisine: 'Culinária brasileira (coxinha, feijoada) & clima de boteco',
+    benefitType: '2x1', benefitLabel: '2×1 Prato Principal',
+    hoursNote: 'Confirmar dias/turnos ativos no app antes de ir.',
+    priceNote: 'Consultar cardápio atualizado no app/local',
+    dayFit: 'Se bater saudade de comida brasileira em Palermo',
+    dayOrder: 5
+  },
+  {
+    name: 'Los Maestros Pizza (Palermo)', barrio: 'Palermo (Av. Libertador)', address: 'Jerónimo Salguero 2671, Palermo',
+    lat: -34.58790, lng: -58.40350, cat: 'pasta', cuisine: 'Pizza portenha clássica de massa alta',
+    benefitType: '2x1', benefitLabel: '2×1 Prato Principal / Pizza',
+    hoursNote: 'Selecionar exatamente esta filial no app antes de usar.',
+    priceNote: 'Consultar cardápio atualizado no app/local',
+    dayFit: 'Dia 1 (11/12) região Planetário/Jardim Japonês ou Dia 4 pós-MALBA',
+    dayOrder: 1
+  },
+  {
+    name: 'La Dolfina Polo Café', barrio: 'Palermo Chico', address: 'Av. Pres. Figueroa Alcorta 3301 (Palacio Alcorta), Palermo',
+    lat: -34.57790, lng: -58.40690, cat: 'parrilla', cuisine: 'Clássicos porteños (ojo de bife, milanesas, café contínuo)',
+    benefitType: '2x1', benefitLabel: '2×1 Prato Principal',
+    hoursNote: 'Serviço contínuo café até noite; confirmar horários do benefício no app.',
+    priceNote: 'Consultar cardápio atualizado no app/local',
+    dayFit: 'Dia 4 (Ter 15/12) — literalmente ao lado do MALBA e da Floralis Genérica!',
+    dayOrder: 4
+  },
+  {
+    name: 'Casa Munay', barrio: 'Palermo Hollywood', address: 'Gorriti 5996 (esq. Arévalo), Palermo',
+    lat: -34.58189, lng: -58.44141, cat: 'contemp', cuisine: 'Cozinha vegetariana, saudável & contemporânea',
+    benefitType: '2x1', benefitLabel: '2×1 Prato Principal',
+    hoursNote: 'Horários variam entre almoço e jantar conforme dias no guia; validar no app.',
+    priceNote: 'Consultar cardápio atualizado no app/local',
+    dayFit: 'Almoço/jantar leve em Palermo Hollywood',
+    dayOrder: 5
+  },
+  {
+    name: 'Obrador Restaurante', barrio: 'Chacarita', address: 'Charlone 202, Chacarita',
+    lat: -34.58880, lng: -58.44850, cat: 'contemp', cuisine: 'Cozinha cotidiana de ingredientes frescos & pratos caseiros',
+    benefitType: '2x1', benefitLabel: '2×1 Prato Principal',
+    hoursNote: 'Confirmar dias/turnos ativos no app antes de ir.',
+    priceNote: 'Consultar cardápio atualizado no app/local',
+    dayFit: 'Opcional fora da rota turística (Uber curto de Palermo)',
+    dayOrder: 9
+  },
+  {
+    name: 'Los Maestros Pizza (Barrio Norte)', barrio: 'Barrio Norte / Recoleta', address: 'Pres. José E. Uriburu 1305, Recoleta',
+    lat: -34.59360, lng: -58.39710, cat: 'pasta', cuisine: 'Pizza portenha clássica de massa alta',
+    benefitType: '2x1', benefitLabel: '2×1 Prato Principal / Pizza',
+    hoursNote: 'Selecionar a filial Barrio Norte / Uriburu no app antes de usar.',
+    priceNote: 'Consultar cardápio atualizado no app/local',
+    dayFit: 'Dia 3 (Seg 14/12) Recoleta/El Ateneo ou Dia 4 (Ter 15/12)',
+    dayOrder: 3
+  },
+  {
+    name: 'Muyè - Cocina & Café', barrio: 'Recoleta', address: 'Ayacucho 1563, Recoleta',
+    lat: -34.59050, lng: -58.39320, cat: 'contemp', cuisine: 'Cozinha de autor com raízes argentinas & cafeteria',
+    benefitType: '2x1', benefitLabel: '2×1 Prato Principal',
+    hoursNote: 'Costuma abrir no almoço (~12h–15h) e jantar (~19h30–23h30). Confirmar no app.',
+    priceNote: 'Consultar cardápio atualizado no app/local',
+    dayFit: 'Dia 3 (Seg 14/12) — bem perto do Cemitério da Recoleta e Centro Cultural Recoleta!',
+    dayOrder: 3
+  },
+  {
+    name: 'Los Maestros Pizza (Recoleta / Paraná)', barrio: 'Recoleta', address: 'Paraná 1249, Recoleta',
+    lat: -34.59750, lng: -58.38450, cat: 'pasta', cuisine: 'Pizza portenha clássica de massa alta',
+    benefitType: '2x1', benefitLabel: '2×1 Prato Principal / Pizza',
+    hoursNote: 'Perto da Av. Santa Fe e El Ateneo; confirmar filial no app.',
+    priceNote: 'Consultar cardápio atualizado no app/local',
+    dayFit: 'Dia 3 (Seg 14/12) perto de Palacio de Aguas / El Ateneo',
+    dayOrder: 3
+  },
+  {
+    name: 'What The Burger', barrio: 'Belgrano', address: 'Ciudad de la Paz 2322, Belgrano',
+    lat: -34.56230, lng: -58.45780, cat: 'contemp', cuisine: 'Smash burgers artesanais com estética retrô',
+    benefitType: '2x1', benefitLabel: '2×1 Prato Principal',
+    hoursNote: 'Confirmar dias/turnos ativos no app antes de ir.',
+    priceNote: 'Consultar cardápio atualizado no app/local',
+    dayFit: 'Dia 8 (Sex 18/12) — colado no Bairro Chinês & Subte Linha D (Juramento)!',
+    dayOrder: 8
+  },
+  {
+    name: 'Amén Wine Bar', barrio: 'Caballito (+ Villa Luro)', address: 'Av. Pedro Goyena 1036, Caballito',
+    lat: -34.62750, lng: -58.44310, cat: 'contemp', cuisine: 'Wine bar & gastronomia (também atende em Villa Luro: García de Cossio 5895)',
+    benefitType: '2x1', benefitLabel: '2×1 Prato Principal',
+    hoursNote: 'Confirmar no app qual unidade e horários estão elegíveis.',
+    priceNote: 'Consultar cardápio atualizado no app/local',
+    dayFit: 'Opcional fora do eixo turístico (Uber ou Subte Linha A)',
+    dayOrder: 9
+  },
+  {
+    name: 'Santé Brasserie', barrio: 'Puerto Madero', address: 'Cecilia Grierson 222, Puerto Madero',
+    lat: -34.59800, lng: -58.36558, cat: 'pasta', cuisine: 'Bistrô francês / cozinha contemporânea à beira-rio',
+    benefitType: '2x1', benefitLabel: '2×1 Prato Principal',
+    hoursNote: 'Tradicionalmente focado no almoço Seg–Sex (12h–16h); confirmar janelas no app.',
+    priceNote: 'Consultar cardápio atualizado no app/local',
+    dayFit: 'Dia 6 (Qua 16/12) — excelente opção para almoço no Centro / Puerto Madero!',
+    dayOrder: 6
+  },
+  {
+    name: 'Ciro (Puerto Madero)', barrio: 'Puerto Madero (Dique 2)', address: 'Pierina Dealessi 1350, Puerto Madero',
+    lat: -34.61350, lng: -58.36350, cat: 'pasta', cuisine: 'Massas, italiana contemporânea, café & gelato à beira-rio',
+    benefitType: '2x1', benefitLabel: '2×1 Prato Principal ou Café',
+    hoursNote: 'Confirmar dias/horários desta filial no app Duo Gourmet.',
+    priceNote: 'Ref. s/ desc.: ARS 20.000–35.000/pessoa (~R$ 70–123)',
+    dayFit: 'Dia 6 (Qua 16/12) Puerto Madero ou Dia 7 (Qui 17/12) voltando de Colonia!',
+    dayOrder: 6
+  },
+  {
+    name: 'Bodega Gamboa', barrio: 'Campana (Província de BA)', address: 'A. Porto 2426 / Ruta 9 Km 65,5, Campana',
+    lat: -34.25824, lng: -58.91529, cat: 'exp', cuisine: 'Vinícola (tour, almoço harmonizado & degustação Malbec)',
+    benefitType: '15off', benefitLabel: 'Até 15% OFF (Enoturismo)',
+    hoursNote: 'Fora da capital (~65 km rodoviários); passeio de dia inteiro com reserva.',
+    priceNote: 'Ref. app s/ desc.: ~R$ 589 (s/ transfer) ou ~R$ 899 (c/ transfer)/adulto',
+    dayFit: 'Apenas se quisessem substituir 1 dia fora da cidade (não está no roteiro)',
+    dayOrder: 10
+  }
+];
+
+function calcGeoKm(lat1, lng1, lat2, lng2) {
+  const R = 6371;
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLng = (lng2 - lng1) * Math.PI / 180;
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLng / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function enrichDuoItems() {
+  return DUO_GOURMET.map(item => {
+    const lineKm = calcGeoKm(HOME_COORD.lat, HOME_COORD.lng, item.lat, item.lng);
+    const streetKm = lineKm > 15 ? lineKm * 1.15 : lineKm * 1.25;
+    const walkMin = Math.max(3, Math.round((streetKm / 4.5) * 60));
+    const walkOk = streetKm <= 2.3;
+    const distDisplay = streetKm < 1
+      ? `~${Math.round(streetKm * 1000 / 10) * 10} m`
+      : `~${streetKm.toFixed(1).replace('.', ',')} km`;
+    const accessLabel = streetKm <= 1.0
+      ? `🚶 A pé fácil (~${walkMin} min)`
+      : streetKm <= 2.3
+        ? `🚶‍♀️ Caminhada em Palermo (~${walkMin} min)`
+        : streetKm > 15
+          ? `🚗 Bate-volta rodoviário (~${Math.round(streetKm)} km)`
+          : `🚇 Metrô / Uber (~${Math.round(streetKm * 2.5 + 8)} min)`;
+    const mode = walkOk ? 'walking' : 'transit';
+    const mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=Gurruchaga+2440,+Palermo,+Buenos+Aires,+Argentina&destination=${encodeURIComponent(item.address + ', Buenos Aires, Argentina')}&travelmode=${mode}`;
+    return { ...item, lineKm, streetKm, walkMin, walkOk, distDisplay, accessLabel, mapsUrl };
+  });
+}
+
+function renderDuoGourmet() {
+  const allEnriched = enrichDuoItems();
+  const near1km = allEnriched.filter(x => x.streetKm <= 1.0 && x.benefitType === '2x1').length;
+  const walkPalermo = allEnriched.filter(x => x.walkOk).length;
+  const twoForOneCount = allEnriched.filter(x => x.benefitType === '2x1').length;
+  const expCount = allEnriched.filter(x => x.benefitType === '15off').length;
+
+  document.getElementById('duo-kpis').innerHTML = [
+    { label: 'Parceiros Mapeados', val: `${allEnriched.length} locais`, sub: `${twoForOneCount} restaurantes 2×1 · ${expCount} experiências` },
+    { label: 'A pé fácil (≤ 1 km)', val: `${near1km} restaurantes 2×1`, sub: 'Entre 5 e 13 min andando de Gurruchaga 2440' },
+    { label: 'Andando por Palermo (≤ 2,3 km)', val: `${walkPalermo} opções`, sub: 'Zero Uber necessário saindo do apê' },
+    { label: 'Melhor encaixe fora de Palermo', val: 'Recoleta, Belgrano e Madero', sub: 'Combinam com Dias 3, 4, 6 e 8' }
+  ].map(k => `
+    <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-0.5">
+      <div class="text-xs text-[var(--muted-foreground)]">${k.label}</div>
+      <div class="text-base font-bold text-[var(--foreground)]">${k.val}</div>
+      <div class="text-xs text-[var(--muted-foreground)]">${k.sub}</div>
+    </div>
+  `).join('');
+
+  const filters = [
+    { id: 'all', label: `Todos (${allEnriched.length})` },
+    { id: 'walk1', label: '🚶 Até 1 km (~13 min a pé)' },
+    { id: 'palermo', label: '📍 Todo Palermo a pé (≤ 2,3 km)' },
+    { id: 'metro', label: '🚇 Recoleta, Madero & Outros' },
+    { id: 'parrilla', label: '🥩 Parrilla / Carnes' },
+    { id: 'pasta', label: '🍝 Massas / Pizzas / Bistrô' },
+    { id: 'exp', label: '🍷 Experiências (-15%)' }
+  ];
+
+  document.getElementById('duo-filters').innerHTML = filters.map(f => {
+    const active = state.duoFilter === f.id;
+    return `<button onclick="state.duoFilter='${f.id}'; renderDuoGourmet();" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition" style="background:${active ? 'var(--primary)' : 'var(--background)'}; color:${active ? 'var(--primary-foreground)' : 'var(--foreground)'}; border-color:${active ? 'var(--primary)' : 'var(--border)'}">${f.label}</button>`;
+  }).join('');
+
+  const q = (state.duoQuery || '').trim().toLowerCase();
+  let list = allEnriched.filter(item => {
+    if (state.duoFilter === 'walk1' && item.streetKm > 1.0) return false;
+    if (state.duoFilter === 'palermo' && !item.walkOk) return false;
+    if (state.duoFilter === 'metro' && (item.walkOk || item.cat === 'exp')) return false;
+    if (state.duoFilter === 'parrilla' && item.cat !== 'parrilla') return false;
+    if (state.duoFilter === 'pasta' && item.cat !== 'pasta') return false;
+    if (state.duoFilter === 'exp' && item.cat !== 'exp') return false;
+    if (q) {
+      const hay = `${item.name} ${item.barrio} ${item.address} ${item.cuisine} ${item.dayFit}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (state.duoSort === 'dist') {
+    list.sort((a, b) => a.streetKm - b.streetKm);
+  } else if (state.duoSort === 'day') {
+    list.sort((a, b) => a.dayOrder - b.dayOrder || a.streetKm - b.streetKm);
+  } else if (state.duoSort === 'type') {
+    list.sort((a, b) => (a.benefitType === b.benefitType ? a.streetKm - b.streetKm : (a.benefitType === '2x1' ? -1 : 1)));
+  }
+
+  document.getElementById('duo-cards').innerHTML = list.length ? list.map((item, idx) => {
+    const distColor = item.streetKm <= 1.0 ? '#16a34a' : item.walkOk ? '#0284c7' : item.streetKm > 15 ? '#e11d48' : '#7c3aed';
+    const benColor = item.benefitType === '2x1' ? '#16a34a' : '#d97706';
+    return `
+      <article class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] flex flex-col justify-between gap-3">
+        <div class="space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-md text-xs font-bold border border-[var(--border)] bg-[var(--card)]">#${idx + 1}</span>
+              <span class="px-2 py-0.5 rounded-full text-xs font-bold text-white" style="background:${distColor}">${item.distDisplay} pelas ruas</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-md text-xs font-bold border" style="color:${benColor}; border-color:${benColor}">${item.benefitLabel}</span>
+          </div>
+
+          <div>
+            <h3 class="font-bold text-sm text-[var(--foreground)]">${item.name}</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">${item.barrio} · ${item.address}</p>
+          </div>
+
+          <div class="text-xs text-[var(--foreground)] font-medium">${item.cuisine}</div>
+          <div class="text-xs text-[var(--muted-foreground)]">${item.accessLabel} <span class="opacity-75">(${item.lineKm.toFixed(1).replace('.', ',')} km em linha reta)</span></div>
+
+          <div class="p-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs space-y-1">
+            <div class="text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">Regras/Horários:</strong> ${item.hoursNote}</div>
+            <div class="text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">Faixa de preço:</strong> ${item.priceNote}</div>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-[var(--border)] flex flex-col gap-2">
+          <div class="text-xs font-semibold text-[var(--foreground)]">📅 ${item.dayFit}</div>
+          <a href="${item.mapsUrl}" target="_blank" rel="noopener"
+            class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] transition text-[var(--foreground)]">
+            📍 Abrir rota no Google Maps (saindo do apê) ↗
+          </a>
+        </div>
+      </article>
+    `;
+  }).join('') : `<div class="col-span-full p-6 rounded-xl border border-[var(--border)] bg-[var(--background)] text-center text-xs text-[var(--muted-foreground)]">Nenhum parceiro encontrado com esse filtro/busca.</div>`;
+
+  document.getElementById('duo-table-body').innerHTML = list.map((item, idx) => `
+    <tr class="hover:bg-[var(--accent)] transition">
+      <td class="p-2.5 font-bold text-[var(--muted-foreground)]">${idx + 1}</td>
+      <td class="p-2.5 font-bold text-[var(--foreground)]">${item.name}</td>
+      <td class="p-2.5 text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">${item.barrio}</strong><br>${item.address}</td>
+      <td class="p-2.5 text-[var(--muted-foreground)]">${item.cuisine}<br><span class="font-semibold text-[var(--foreground)]">${item.benefitLabel}</span></td>
+      <td class="p-2.5 font-bold text-[var(--foreground)] whitespace-nowrap">${item.distDisplay}<div class="text-xs font-normal text-[var(--muted-foreground)]">${item.lineKm.toFixed(1).replace('.', ',')} km reta</div></td>
+      <td class="p-2.5 text-[var(--muted-foreground)] whitespace-nowrap">${item.accessLabel}</td>
+      <td class="p-2.5 text-[var(--foreground)]">${item.dayFit}</td>
+    </tr>
+  `).join('');
+}
+
 function renderAll() {
   renderBudgetBar();
   renderDayStrip();
@@ -1184,6 +1614,7 @@ function renderAll() {
   renderMiniMap();
   if (state.mainTab === 'map') renderFullMap();
   if (state.mainTab === 'curation') renderCuration();
+  if (state.mainTab === 'duogourmet') renderDuoGourmet();
   if (state.mainTab === 'actions') renderActionsTab();
 }
 
