@@ -29,7 +29,7 @@
         <div class="space-y-0.5">
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border border-[var(--border)] bg-[var(--accent)]">🇦🇷 Buenos Aires · 11–20 Dez 2026</span>
-            <span class="text-xs text-[var(--muted-foreground)]">Base: <strong class="text-[var(--foreground)]">Gurruchaga 2440, Palermo</strong> · AEP Ida/Volta</span>
+            <span class="text-xs text-[var(--muted-foreground)]">Base: <strong class="text-[var(--foreground)]">Gurruchaga 2440, Palermo</strong> · AEP Ida 11/12 08h / Volta 20/12 00h30</span>
           </div>
           <h1 class="text-xl md:text-2xl font-bold text-[var(--foreground)]">Painel de Decisões do Roteiro (Casal)</h1>
         </div>
@@ -46,8 +46,8 @@
           <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--muted-foreground)]">
             <span>🚇 Transp: <strong class="text-[var(--foreground)]">R$ 400</strong></span>
             <span>🎁 Presentes: <strong class="text-[var(--foreground)]">R$ 300</strong></span>
-            <span>🏛️ Atrações/Tango: <strong id="sum-attr" class="text-[var(--foreground)]"></strong></span>
-            <span>🥩 Comida/Bar: <strong id="sum-food" class="text-[var(--foreground)]"></strong></span>
+            <span>🏛️ Atrações &amp; Parque: <strong id="sum-attr" class="text-[var(--foreground)]"></strong></span>
+            <span>🥩 Comida, Bar &amp; Balada: <strong id="sum-food" class="text-[var(--foreground)]"></strong></span>
           </div>
         </div>
       </div>
@@ -123,7 +123,7 @@
             <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-blue-500 inline-block"></span> Museus &amp; Atrações</span>
             <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span> Restaurantes</span>
             <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span> Lanches &amp; Rapanui</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-purple-500 inline-block"></span> The Hole Bar &amp; Tango</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-purple-500 inline-block"></span> The Hole Bar &amp; Baladas</span>
           </div>
         </div>
         <div class="lg:col-span-4 space-y-3">
@@ -197,10 +197,11 @@
           </div>
 
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm space-y-2.5 text-xs">
-            <h3 class="text-base font-bold text-[var(--foreground)]">🎁 Meta R$ 300 Presentes &amp; 🚇 R$ 400 Transporte</h3>
+            <h3 class="text-base font-bold text-[var(--foreground)]">🎁 R$ 300 Presentes · 🚇 R$ 400 Transp. · 💵 Gorjetas &amp; Extras</h3>
             <ul class="space-y-1.5 text-[var(--muted-foreground)] list-disc pl-4">
               <li><strong class="text-[var(--foreground)]">Presentes (R$ 300):</strong> comprar no Jumbo/Carrefour/Coto em Palermo (~3 vinhos Malbec clássicos R$ 120 + 4 caixas de alfajor Havanna/Cachafaz R$ 180). Vinho só na <strong>mala despachada</strong>!</li>
-              <li><strong class="text-[var(--foreground)]">Transporte (R$ 400):</strong> Uber AEP ida+volta (~R$ 100) + ~20 viagens de Subte cada (R$ 6,90 com 1 cartão NFC por pessoa) + Trem Tigre (SUBE) + Bus 152 p/ La Boca.</li>
+              <li><strong class="text-[var(--foreground)]">Transporte (R$ 400 + ~R$ 80–120 Ubers extras):</strong> Uber AEP ida+volta (~R$ 100) + ~20 viagens de Subte cada (~R$ 280 casal c/ NFC) + Trem Tigre + Bus 152. Deixar reserva p/ Ubers curtos (Planetário → Rapanui, Caminito → Usina, volta de Núñez).</li>
+              <li><strong class="text-[var(--foreground)]">Gorjeta (10%) + Cubierto (~R$ 400–500):</strong> geralmente não entra na conta/cartão — separe pesos em espécie para a <em>propina</em>!</li>
             </ul>
           </div>
         </div>
@@ -230,12 +231,12 @@
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-2">
               <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border border-[var(--border)] bg-[var(--accent)]">🍷 Benefício Banco Inter / Duo Gourmet</span>
-              <span class="text-xs text-[var(--muted-foreground)]">Origem: <strong class="text-[var(--foreground)]">Gurruchaga 2440, Palermo</strong> (-34.5884, -58.4237)</span>
+              <span class="text-xs text-[var(--muted-foreground)]">Origem real: <strong class="text-[var(--foreground)]">Gurruchaga 2440, Palermo Botánico</strong> (-34.5852, -58.4208)</span>
             </div>
             <h2 class="text-lg font-bold text-[var(--foreground)]">Restaurantes Duo Gourmet em Buenos Aires × Distância do Apê</h2>
             <p class="text-xs text-[var(--muted-foreground)]">
               Distâncias em linha reta (Haversine) multiplicadas por fator urbano (~1,25× pelas quadras) para estimar a caminhada real (~4,5 km/h).
-              Na prática: <strong class="text-[var(--foreground)]">9 parceiros (7 restaurantes 2×1 + 2 experiências) ficam a menos de 15 minutos a pé de casa</strong> — ótima carta na manga já que o <em>El Preferido</em> segue em aberto!
+              Na prática: <strong id="duo-intro-count" class="text-[var(--foreground)]"></strong> — ótima carta na manga já que o <em>El Preferido</em> segue em aberto!
             </p>
           </div>
           <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs space-y-1 max-w-md">
@@ -325,187 +326,192 @@ function proj(lat, lon) {
 
 // MASTER CATALOG OF PLACES (exact coords, couple costs, real hours & tips)
 const PLACES = {
-  home: { id:'home', name:'Gurruchaga 2440 (Sua Casa)', cat:'home', lat:-34.5884, lon:-58.4237, area:'Palermo', address:'Gurruchaga 2440', hours:'Check-in 11/12 12h · Out 19/12 19h', costBrl:0, priceLabel:'Base', metro:'Plaza Italia (Linha D) a 3 min a pé', desc:'Entre Av. Santa Fe e Güemes. Metade dos restaurantes fica de 6 a 16 min andando!' },
-  aep: { id:'aep', name:'Aeroparque (AEP)', cat:'home', xO:550, yO:160, area:'Costanera Norte', address:'Aeroparque Jorge Newbery', hours:'Chegada 11/12 08h · Volta 20/12 00h', costBrl:0, priceLabel:'Uber ~R$ 50/trecho', metro:'Uber 10–15 min do apê (no orçamento de R$ 400)', desc:'Chegada e saída pelo AEP fecham os R$ 400 de transporte com folga!' },
+  home: { id:'home', name:'Gurruchaga 2440 (Sua Casa)', cat:'home', lat:-34.5852, lon:-58.4208, area:'Palermo Botánico', address:'Gurruchaga 2440', hours:'Check-in 11/12 12h · Out 19/12 19h', costBrl:0, priceLabel:'Base', metro:'Plaza Italia (Linha D) a 5–7 min a pé (Scalabrini Ortiz ~8 min)', desc:'Entre Av. Santa Fe e Güemes (Palermo Botánico). Botânico a ~6 min e restaurantes do Soho a ~12–18 min a pé!' },
+  aep: { id:'aep', name:'Aeroparque (AEP)', cat:'home', xO:550, yO:160, area:'Costanera Norte', address:'Aeroparque Jorge Newbery', hours:'Chegada 11/12 08h · Volta 20/12 00h30', costBrl:0, priceLabel:'Uber ~R$ 50/trecho', metro:'Uber 15–20 min do apê (sair às 21h30 na volta)', desc:'Chegada 08h e saída 20/12 às 00h30 pelo AEP — Uber às 21h30 deixa com ~2h30 de folga.' },
 
   // ATTRACTIONS (with realistic durations minDur and climate/sun tags!)
-  botanico: { id:'botanico', name:'Jardín Botánico Carlos Thays', cat:'attr', lat:-34.5825, lon:-58.4186, area:'Palermo', address:'Av. Santa Fe 3951', hours:'Ter–Dom (fecha seg)', dur:'1h15', minDur:75, env:'🌳 Sombra (manhã)', costBrl:0, priceLabel:'Grátis', metro:'4 min a pé', desc:'Muitas árvores e sombra — perfeito para a manhã antes do check-in.' },
-  evita: { id:'evita', name:'Museo Evita', cat:'attr', lat:-34.5806, lon:-58.4148, area:'Palermo', address:'Lafinur 2988', hours:'Ter–Dom 11h–19h (fecha seg)', dur:'1h20', minDur:80, env:'❄️ Climatizado', costBrl:64, priceLabel:'R$ 64 casal (~ARS 18k)', metro:'10 min a pé do apê', desc:'Ótimo para o começo da tarde (14h00) antes do Rosedal e Planetário.' },
-  rosedal: { id:'rosedal', name:'Ecoparque & El Rosedal', cat:'attr', lat:-34.5715, lon:-58.4170, area:'Palermo', address:'Av. Infanta Isabel 410', hours:'Rosedal Ter–Dom · Eco Qua–Dom', dur:'1h05', minDur:65, env:'🌳 Fim de tarde fresco', costBrl:0, priceLabel:'Grátis', metro:'A pé do Museo Evita', desc:'Dar a volta nos lagos e ponte branca, chegando às 16h40 na porta do Planetário!' },
-  planetario: { id:'planetario', name:'Planetário Galileo Galilei (✅ 11/12 às 17h)', cat:'attr', lat:-34.5697, lon:-58.4117, area:'Palermo', address:'Av. Sarmiento e Alcorta', hours:'Sessão confirmada Sex 11/12 às 17h00', dur:'50 min', minDur:50, env:'❄️ Domo 360°', costBrl:84, priceLabel:'✅ Pago: R$ 84 casal (ARS 24k)', metro:'5 min a pé do Rosedal', desc:'INGRESSO JÁ COMPRADO! Sessão dia 11/12 às 17h00 (ARS 24.000 / R$ 84). Chegar às 16h40.' },
-  japon: { id:'japon', name:'Jardín Japonés', cat:'attr', lat:-34.5752, lon:-58.4094, area:'Palermo', address:'Av. Casares 2966', hours:'Diário 10h–18h45', dur:'1h15', minDur:75, env:'🌳 Ao ar livre', costBrl:168, priceLabel:'R$ 168 casal (ARS 48k)', metro:'A pé do Evita / Plaza Italia', desc:'Opcional pago (desmarcado por padrão p/ manter folga nos R$ 7k).' },
+  botanico: { id:'botanico', name:'Jardín Botánico Carlos Thays', cat:'attr', lat:-34.5825, lon:-58.4186, area:'Palermo', address:'Av. Santa Fe 3951', hours:'Ter–Dom (fecha seg)', dur:'1h15', minDur:75, env:'🌳 Sombra (manhã)', costBrl:0, priceLabel:'Grátis', metro:'~6 min a pé do apê', desc:'Muitas árvores e sombra — perfeito para a manhã antes do check-in.' },
+  evita: { id:'evita', name:'Museo Evita', cat:'attr', lat:-34.5806, lon:-58.4148, area:'Palermo', address:'Lafinur 2988', hours:'Ter–Dom 11h–19h (fecha seg)', dur:'1h20', minDur:80, env:'❄️ Climatizado', costBrl:64, priceLabel:'R$ 64 casal (~ARS 18k)', metro:'~13 min a pé do apê', desc:'Ótimo para o começo da tarde (14h00) antes do Rosedal e Planetário.' },
+  rosedal: { id:'rosedal', name:'Ecoparque & El Rosedal', cat:'attr', lat:-34.5715, lon:-58.4170, area:'Palermo', address:'Av. Infanta Isabel 410', hours:'Rosedal Ter–Dom · Eco Qua–Dom', dur:'1h05', minDur:65, env:'🌳 Fim de tarde (levar água/boné)', costBrl:0, priceLabel:'Grátis', metro:'~18 min a pé do Museo Evita', desc:'Dar a volta nos lagos e ponte branca, chegando às 16h40 na porta do Planetário!' },
+  planetario: { id:'planetario', name:'Planetário Galileo Galilei (✅ 11/12 às 17h)', cat:'attr', lat:-34.5697, lon:-58.4117, area:'Palermo', address:'Av. Sarmiento e Alcorta', hours:'Sessão confirmada Sex 11/12 às 17h00', dur:'50 min', minDur:50, env:'❄️ Domo 360°', costBrl:84, priceLabel:'✅ Pago: R$ 84 casal (ARS 24k)', metro:'~9 min a pé do Rosedal', desc:'INGRESSO JÁ COMPRADO! Sessão dia 11/12 às 17h00 (ARS 24.000 / R$ 84). Chegar às 16h40.' },
+  japon: { id:'japon', name:'Jardín Japonés', cat:'attr', lat:-34.5752, lon:-58.4094, area:'Palermo', address:'Av. Casares 2966', hours:'Diário 10h–18h45', dur:'1h15', minDur:75, env:'🌳 Ao ar livre', costBrl:168, priceLabel:'R$ 168 casal (ARS 48k)', metro:'~11 min a pé do Planetário', desc:'Opcional cortado do Dia 1 (fecha 18h45 e se sobrepõe ao horário após o Planetário).' },
   tigre: { id:'tigre', name:'Parque de la Costa (✅ Sáb 12/12)', cat:'attr', xO:824, yO:74, area:'Tigre', address:'Vivanco 1509, Tigre', hours:'Sáb/Dom (e algumas 6ª) 11h–18h30', dur:'5h30', minDur:330, env:'☀️/🎢 Parque aberto', costBrl:340, priceLabel:'✅ Pago: R$ 340 casal (ARS 96k)', metro:'Linha D → Juramento → Trem Mitre em Belgrano C', desc:'INGRESSO JÁ COMPRADO (ARS 96.000 / R$ 340 casal)! Levar protetor solar, boné e água.', mapsQuery:'Parque de la Costa Tigre' },
   puerto_frutos: { id:'puerto_frutos', name:'Puerto de Frutos (Tigre)', cat:'attr', xO:824, yO:135, area:'Tigre', address:'Sarmiento 160, Tigre', hours:'Diário até ~18h/19h', dur:'1h', minDur:60, env:'🌳 Fim de tarde', costBrl:0, priceLabel:'Grátis', metro:'Ao lado da estação Tigre', desc:'Feira de artesanato e beira do rio no fim da tarde pós-parque.', mapsQuery:'Puerto de Frutos Tigre' },
-  feria_st: { id:'feria_st', name:'Feria de San Telmo (Domingo)', cat:'attr', lat:-34.6195, lon:-58.3718, area:'San Telmo', address:'Calle Defensa / Plaza Dorrego', hours:'SÓ Domingo 10h–17h', dur:'2h', minDur:120, env:'☀️/☂️ Rua c/ cafés', costBrl:0, priceLabel:'Grátis', metro:'Linha D → Catedral / C → Independencia', desc:'Chegar às 10h antes do pico de calor e lotação; pausar no Mercado coberto.' },
+  feria_st: { id:'feria_st', name:'Feria de San Telmo (Domingo)', cat:'attr', lat:-34.6195, lon:-58.3718, area:'San Telmo', address:'Calle Defensa / Plaza Dorrego', hours:'SÓ Domingo 10h–17h', dur:'2h', minDur:120, env:'☀️/☂️ Rua c/ cafés', costBrl:0, priceLabel:'Grátis', metro:'Linha D → Catedral + ~20 min pela feira na Defensa', desc:'A feira começa perto da Plaza de Mayo; caminhar olhando as barraquinhas até a Plaza Dorrego!' },
   mamba: { id:'mamba', name:'Museo Moderno (MAMBA)', cat:'attr', lat:-34.6228, lon:-58.3716, area:'San Telmo', address:'Av. San Juan 350', hours:'Dom 11h–20h (fecha ter · grátis 4ª)', dur:'1h30', minDur:90, env:'❄️ Climatizado', costBrl:112, priceLabel:'R$ 112 casal (ARS 32k)', metro:'Linha C → San Juan (3 quadras)', desc:'Arte moderna/contemporânea; gratuito às quartas-feiras!' },
-  macba: { id:'macba', name:'MACBA (Arte Contemporânea)', cat:'attr', lat:-34.6231, lon:-58.3710, area:'San Telmo', address:'Av. San Juan 328', hours:'Diário 12h–19h (meia 4ª)', dur:'1h15', minDur:75, env:'❄️ Climatizado', costBrl:84, priceLabel:'R$ 84 casal (ARS 24k)', metro:'Linha C → San Juan (3 quadras)', desc:'Vizinho de parede do MAMBA; ótimo custo para o casal.' },
+  macba: { id:'macba', name:'MACBA (Arte Contemporânea)', cat:'attr', lat:-34.6231, lon:-58.3710, area:'San Telmo', address:'Av. San Juan 328', hours:'Diário 12h–19h (meia 4ª)', dur:'1h15', minDur:75, env:'❄️ Climatizado', costBrl:84, priceLabel:'R$ 84 casal (ARS 24k)', metro:'~8 min a pé da La Brigada', desc:'Vizinho de parede do MAMBA; ótimo custo para o casal.' },
   zanjon: { id:'zanjon', name:'El Zanjón de Granados', cat:'attr', lat:-34.6168, lon:-58.3712, area:'San Telmo', address:'Defensa 755', hours:'Diário 11h–17h (guiado)', dur:'1h15', minDur:75, env:'❄️ Subterrâneo fresco', costBrl:240, priceLabel:'R$ 240 casal (ARS 68k Mercosul)', metro:'Linha C → Independencia', desc:'Túneis históricos subterrâneos (opcional caso queiram expandir budget).' },
-  mhn: { id:'mhn', name:'Museo Histórico Nacional', cat:'attr', lat:-34.6268, lon:-58.3702, area:'San Telmo', address:'Defensa 1600 (Parque Lezama)', hours:'Qua–Dom 11h–18h50', dur:'1h', minDur:60, env:'❄️ Climatizado', costBrl:0, priceLabel:'Grátis', metro:'Descendo a Defensa até Parque Lezama', desc:'Acervo histórico argentino dentro de casarão climatizado.' },
+  mhn: { id:'mhn', name:'Museo Histórico Nacional', cat:'attr', lat:-34.6268, lon:-58.3702, area:'San Telmo', address:'Defensa 1600 (Parque Lezama)', hours:'Qua–Dom 11h–18h50', dur:'1h', minDur:60, env:'❄️ Climatizado', costBrl:0, priceLabel:'Grátis', metro:'~7 min a pé do MACBA descendo até Parque Lezama', desc:'Acervo histórico argentino dentro de casarão climatizado.' },
   ateneo: { id:'ateneo', name:'El Ateneo Grand Splendid', cat:'attr', lat:-34.5961, lon:-58.3942, area:'Recoleta', address:'Av. Santa Fe 1860', hours:'Seg–Sáb 9h–21h · Dom 12h–21h', dur:'45 min', minDur:45, env:'❄️ Climatizado', costBrl:0, priceLabel:'Grátis', metro:'Linha D → Callao (3 quadras)', desc:'09h00: Livraria no antigo teatro antes da lotação.' },
-  cemiterio: { id:'cemiterio', name:'Cementerio de la Recoleta + Pilar', cat:'attr', lat:-34.5881, lon:-58.3931, area:'Recoleta', address:'Junín 1760', hours:'Diário 9h–17h', dur:'1h15', minDur:75, env:'☀️ Ir às 10h (pouca sombra)', costBrl:180, priceLabel:'R$ 180 casal (~ARS 51k)', metro:'Linha H → Las Heras', desc:'Fazer às 10h antes do sol forte; fechar na Basílica del Pilar ao lado (fresca).' },
-  aguas: { id:'aguas', name:'Palacio de Aguas Corrientes (✅ Seg 14/12)', cat:'attr', lat:-34.6006, lon:-58.3950, area:'Balvanera / Recoleta', address:'Riobamba 750', hours:'Seg–Sex 10h–16h (fecha sáb/dom)', dur:'1h', minDur:60, env:'❄️ Climatizado', costBrl:47, priceLabel:'✅ Pago: R$ 47 casal (ARS 12.850)', metro:'5 quadras do El Ateneo (Linha D Callao)', desc:'INGRESSO JÁ COMPRADO p/ Seg 14/12 (ARS 12.850 / R$ 47 casal)! Palácio de 300 mil azulejos franceses/ingleses.' },
-  fernandez: { id:'fernandez', name:'Museo Fernández Blanco (Palacio Noel)', cat:'attr', lat:-34.5907, lon:-58.3800, area:'Retiro', address:'Suipacha 1422', hours:'Seg, Qua–Dom 11h–19h (fecha ter)', dur:'1h', minDur:60, env:'❄️/🌳 Pátio sombreado', costBrl:70, priceLabel:'R$ 70 casal (ARS 20k)', metro:'10 min a pé da Recoleta/El Cuartito', desc:'ABRE SEGUNDA! Palácio colonial espanhol lindo com jardins e sombra (opcional).' },
-  biblioteca: { id:'biblioteca', name:'Biblioteca Nacional Mariano Moreno', cat:'attr', lat:-34.5844, lon:-58.3979, area:'Recoleta', address:'Agüero 2502', hours:'Seg–Sex 9h–21h · Sáb/Dom 12h–19h', dur:'45 min', minDur:45, env:'❄️ Climatizado', costBrl:0, priceLabel:'Grátis', metro:'Linha H → Las Heras / Fac. Derecho', desc:'Arquitetura brutalista impressionante + salas frescas de leitura e exposições.' },
-  floralis: { id:'floralis', name:'Floralis Genérica (Parada Rápida)', cat:'attr', lat:-34.5818, lon:-58.3939, area:'Recoleta', address:'Plaza Naciones Unidas', hours:'24h (espaço aberto)', dur:'15 min', minDur:15, env:'☀️ Só foto rápida!', costBrl:0, priceLabel:'Grátis', metro:'Caminho da Biblioteca para o MALBA', desc:'Passagem rápida de 15 min para fotos saindo da Biblioteca rumo ao MALBA (sem torrar no sol!).' },
-  malba: { id:'malba', name:'MALBA', cat:'attr', lat:-34.5772, lon:-58.4033, area:'Palermo Chico', address:'Av. Figueroa Alcorta 3415', hours:'Qua–Seg 12h–20h (fecha terça · 50% 4ª)', dur:'1h45', minDur:105, env:'❄️ Climatizado', costBrl:98, priceLabel:'R$ 98 casal (ARS 28k)', metro:'12 min a pé da Floralis', desc:'Abre segunda! Abriga o Abaporu de Tarsila do Amaral e Frida Kahlo.' },
+  cemiterio: { id:'cemiterio', name:'Cementerio de la Recoleta + Pilar', cat:'attr', lat:-34.5881, lon:-58.3931, area:'Recoleta', address:'Junín 1760', hours:'Diário 9h–17h', dur:'1h15', minDur:75, env:'☀️/🌳 Pouca sombra', costBrl:180, priceLabel:'R$ 180 casal (~ARS 51k)', metro:'~24 min a pé do Palacio de Aguas (ou ônibus/Uber curto)', desc:'Roteiro pelos mausoléus históricos + Basílica del Pilar ao lado (fresca).' },
+  aguas: { id:'aguas', name:'Palacio de Aguas Corrientes (✅ Seg 14/12)', cat:'attr', lat:-34.6006, lon:-58.3950, area:'Balvanera / Recoleta', address:'Riobamba 750', hours:'Seg–Sex 10h–16h (fecha sáb/dom)', dur:'1h', minDur:60, env:'❄️ Climatizado', costBrl:47, priceLabel:'✅ Pago: R$ 47 casal (ARS 12.850)', metro:'~9 min a pé do El Ateneo', desc:'INGRESSO JÁ COMPRADO p/ Seg 14/12 (ARS 12.850 / R$ 47 casal)! Palácio de 300 mil azulejos franceses/ingleses.' },
+  fernandez: { id:'fernandez', name:'Museo Fernández Blanco (Palacio Noel)', cat:'attr', lat:-34.5907, lon:-58.3800, area:'Retiro', address:'Suipacha 1422', hours:'Seg, Qua–Dom 11h–19h (fecha ter)', dur:'1h', minDur:60, env:'❄️/🌳 Pátio sombreado', costBrl:70, priceLabel:'R$ 70 casal (ARS 20k)', metro:'~15 min da Recoleta', desc:'ABRE SEGUNDA! Palácio colonial espanhol lindo com jardins e sombra (opcional).' },
+  biblioteca: { id:'biblioteca', name:'Biblioteca Nacional Mariano Moreno', cat:'attr', lat:-34.5844, lon:-58.3979, area:'Recoleta', address:'Agüero 2502', hours:'Seg–Sex 9h–21h · Sáb/Dom 12h–19h', dur:'45 min', minDur:45, env:'❄️ Climatizado', costBrl:0, priceLabel:'Grátis', metro:'~12 min a pé da Recoleta/Cemitério', desc:'Arquitetura brutalista impressionante + salas frescas de leitura e exposições.' },
+  floralis: { id:'floralis', name:'Floralis Genérica (Parada Rápida)', cat:'attr', lat:-34.5818, lon:-58.3939, area:'Recoleta', address:'Plaza Naciones Unidas', hours:'24h (espaço aberto)', dur:'15 min', minDur:15, env:'☀️ Só foto rápida!', costBrl:0, priceLabel:'Grátis', metro:'~8 min da Biblioteca rumo ao MALBA', desc:'Passagem rápida de 15 min para fotos saindo da Biblioteca rumo ao MALBA.' },
+  malba: { id:'malba', name:'MALBA', cat:'attr', lat:-34.5772, lon:-58.4033, area:'Palermo Chico', address:'Av. Figueroa Alcorta 3415', hours:'Qua–Seg 12h–20h (fecha terça · 50% 4ª)', dur:'1h45', minDur:105, env:'❄️ Climatizado', costBrl:98, priceLabel:'R$ 98 casal (ARS 28k)', metro:'~17 min a pé da Floralis (volta p/ apê ~32 min a pé ou Uber)', desc:'Abre segunda! Abriga o Abaporu de Tarsila do Amaral e Frida Kahlo.' },
   mnba: { id:'mnba', name:'Museo Nac. de Bellas Artes (MNBA)', cat:'attr', lat:-34.5840, lon:-58.3930, area:'Recoleta', address:'Av. del Libertador 1473', hours:'Ter–Sex 11h–19h30 · Sáb/Dom 10h–19h30 (fecha seg)', dur:'2h', minDur:120, env:'❄️ Climatizado', costBrl:0, priceLabel:'Grátis', metro:'Linha H → Facultad de Derecho', desc:'Monet, Van Gogh, Rodin, Picasso e arte argentina sem custo!' },
-  mnad: { id:'mnad', name:'Museo de Arte Decorativo (MNAD)', cat:'attr', lat:-34.5825, lon:-58.4005, area:'Recoleta', address:'Av. del Libertador 1902', hours:'Ter–Dom 13h–19h (fecha seg)', dur:'1h15', minDur:75, env:'❄️ Climatizado', costBrl:0, priceLabel:'Grátis', metro:'7 min a pé do MNBA', desc:'Palácio Errázuriz Alvear com arquitetura francesa belíssima.' },
-  ccr: { id:'ccr', name:'Centro Cultural Recoleta (CCR)', cat:'attr', lat:-34.5866, lon:-58.3924, area:'Recoleta', address:'Junín 1930', hours:'Ter–Sex 13h30–22h · Sáb/Dom 11h30–22h (fecha seg)', dur:'1h', minDur:60, env:'❄️ Climatizado', costBrl:42, priceLabel:'R$ 42 casal (ARS 12k)', metro:'Colado no MNBA/Cemitério', desc:'Mostras contemporâneas muito legais e pátios internos frescos (abre terça!).' },
-  xul: { id:'xul', name:'Museo Xul Solar', cat:'attr', lat:-34.5920, lon:-58.4068, area:'Recoleta / Palermo', address:'Laprida 1212', hours:'Ter–Sex 12h–20h · Sáb 12h–19h (fecha dom/seg)', dur:'1h', minDur:60, env:'❄️ Climatizado', costBrl:64, priceLabel:'R$ 64 casal (ARS 18k)', metro:'Linha D → Agüero ou Pueyrredón', desc:'Casa-museu única do artista místico Xul Solar.' },
-  obelisco: { id:'obelisco', name:'Obelisco & Av. Corrientes', cat:'attr', lat:-34.6037, lon:-58.3815, area:'Centro', address:'Av. 9 de Julio e Corrientes', hours:'Noite (livrarias até tarde)', dur:'1h', minDur:60, env:'🌙 Noite fresca', costBrl:0, priceLabel:'Grátis', metro:'Linha D → 9 de Julio', desc:'Caminhada noturna pelas livrarias e teatros iluminados.' },
-  colon: { id:'colon', name:'Teatro Colón (Visita Guiada)', cat:'attr', lat:-34.6011, lon:-58.3831, area:'Centro', address:'Tucumán 1171', hours:'Diário 10h–16h45', dur:'1h15', minDur:75, env:'❄️ Climatizado', costBrl:260, priceLabel:'R$ 260 casal (ARS 74k)', metro:'Linha D → Tribunales', desc:'COMPRAR ONLINE ANTES em teatrocolon.org.ar (tour em português/espanhol).' },
+  mnad: { id:'mnad', name:'Museo de Arte Decorativo (MNAD)', cat:'attr', lat:-34.5825, lon:-58.4005, area:'Recoleta', address:'Av. del Libertador 1902', hours:'Ter–Dom 13h–19h (fecha seg)', dur:'1h15', minDur:75, env:'❄️ Climatizado', costBrl:0, priceLabel:'Grátis', metro:'~12 min a pé do MNBA', desc:'Palácio Errázuriz Alvear com arquitetura francesa belíssima.' },
+  ccr: { id:'ccr', name:'Centro Cultural Recoleta (CCR)', cat:'attr', lat:-34.5866, lon:-58.3924, area:'Recoleta', address:'Junín 1930', hours:'Ter–Sex 13h30–22h · Sáb/Dom 11h30–22h (fecha seg)', dur:'1h', minDur:60, env:'❄️ Climatizado', costBrl:42, priceLabel:'R$ 42 casal (ARS 12k)', metro:'~5 min do MNBA/Cemitério', desc:'Mostras contemporâneas muito legais e pátios internos frescos (abre terça!).' },
+  xul: { id:'xul', name:'Museo Xul Solar', cat:'attr', lat:-34.5920, lon:-58.4068, area:'Recoleta / Palermo', address:'Laprida 1212', hours:'Ter–Sex 12h–20h · Sáb 12h–19h (fecha dom/seg)', dur:'1h', minDur:60, env:'❄️ Climatizado', costBrl:64, priceLabel:'R$ 64 casal (ARS 18k)', metro:'~21 min a pé do MNAD (ou ônibus/Linha D Agüero)', desc:'Casa-museu única do artista místico Xul Solar.' },
+  obelisco: { id:'obelisco', name:'Obelisco & Av. Corrientes (Opcional pré-balada)', cat:'attr', lat:-34.6037, lon:-58.3815, area:'Centro', address:'Av. 9 de Julio e Corrientes', hours:'Noite (livrarias até tarde)', dur:'1h', minDur:60, env:'🌙 Noite fresca', costBrl:0, priceLabel:'Grátis', metro:'Linha D → 9 de Julio', desc:'Opcional antes de voltar p/ Palermo: fotos no Obelisco iluminado e livrarias da Corrientes.' },
+  colon: { id:'colon', name:'Teatro Colón (Descartado)', cat:'attr', lat:-34.6011, lon:-58.3831, area:'Centro', address:'Tucumán 1171', hours:'Diário 10h–16h45', dur:'1h15', minDur:75, env:'❄️ Climatizado', costBrl:260, priceLabel:'R$ 260 casal (ARS 74k)', metro:'Linha D → Tribunales', desc:'Desmarcado por escolha de vocês (dá para admirar a fachada por fora na passagem pelo Centro).' },
   rosada: { id:'rosada', name:'Plaza de Mayo & Museo Casa Rosada', cat:'attr', lat:-34.6082, lon:-58.3701, area:'Centro', address:'Av. Paseo Colón 100', hours:'Museu Qua–Dom 11h–18h (fecha seg/ter)', dur:'1h30', minDur:90, env:'☀️/❄️ Praça + Museu interno', costBrl:0, priceLabel:'Grátis', metro:'Linha D → Catedral', desc:'Catedral (fresca), Cabildo e galerias subterrâneas do museu atrás da Casa Rosada.' },
-  cck: { id:'cck', name:'Palacio Libertad (CCK) & Puerto Madero', cat:'attr', lat:-34.6036, lon:-58.3688, area:'Centro / Madero', address:'Sarmiento 151 / Puente de la Mujer', hours:'CCK Qua–Dom 14h–20h · Reserva Ter–Dom 8h–19h', dur:'2h30', minDur:150, env:'❄️/🌳 CCK + Fim de tarde rio', costBrl:0, priceLabel:'Grátis', metro:'Linha E → Correo Central', desc:'Cúpula/exposições climatizadas do CCK até 17h30 + Puente de la Mujer ao pôr do sol!' },
+  cck: { id:'cck', name:'Palacio Libertad (CCK) & Puerto Madero', cat:'attr', lat:-34.6036, lon:-58.3688, area:'Centro / Madero', address:'Sarmiento 151 / Puente de la Mujer', hours:'CCK Qua–Dom 14h–20h · Reserva Ecológica até 19h', dur:'2h30', minDur:150, env:'❄️/🌳 CCK + Fim de tarde rio', costBrl:0, priceLabel:'Grátis', metro:'Linha E → Correo Central', desc:'Cúpula/exposições climatizadas do CCK até 17h30 + Puente de la Mujer. Atenção: pôr do sol em dez. é às ~20h02 e a Reserva Ecológica fecha às 19h!' },
   barolo: { id:'barolo', name:'Palacio Barolo (Opcional)', cat:'attr', lat:-34.6095, lon:-58.3858, area:'Centro', address:'Av. de Mayo 1370', hours:'Tours c/ reserva', dur:'1h30', minDur:90, env:'❄️/☀️ Farol', costBrl:500, priceLabel:'R$ 500 casal (~ARS 142k)', metro:'Linha A → Sáenz Peña', desc:'Tour guiado ao farol 360° (desmarcado por padrão para manter R$ 7k).' },
-  colonia: { id:'colonia', name:'Colonia del Sacramento (Já Pago!)', cat:'attr', xO:824, yO:431, area:'Uruguai', address:'Terminal Buquebus / Colonia Express', hours:'Qui 17/12 (dia todo)', dur:'Dia todo', minDur:480, env:'⛴️ Bate-volta', costBrl:0, priceLabel:'Já pago c/ almoço', metro:'Buquebus: Linha E → Catalinas (Colonia Express: Uber na ida)', desc:'Levar passaporte ou RG original (< 10 anos).', mapsQuery:'Colonia del Sacramento Uruguay' },
-  larreta: { id:'larreta', name:'Museo Larreta + Barrio Chino', cat:'attr', lat:-34.5578, lon:-58.4503, area:'Belgrano', address:'Av. Juramento 2291 / Arribeños 2200', hours:'Larreta Seg/Qua–Dom 11h–19h · VíaViva até 2h', dur:'2h', minDur:120, env:'❄️/🌳 Casarão + Bairro', costBrl:70, priceLabel:'R$ 70 casal (Larreta ARS 20k)', metro:'Linha D → Juramento (12 min!)', desc:'11h Museo Larreta (jardim andaluz) + almoço/lojas no Barrio Chino.' },
-  sarmiento: { id:'sarmiento', name:'Museo Histórico Sarmiento', cat:'attr', lat:-34.5608, lon:-58.4545, area:'Belgrano', address:'Cuba 2079', hours:'Qua–Dom 13h–19h', dur:'1h', minDur:60, env:'❄️ Climatizado', costBrl:0, priceLabel:'Grátis', metro:'1 quadra da estação Juramento / Barrio Chino!', desc:'Prédio histórico lindo do século XIX com ar-condicionado — preenche perfeito a tarde!' },
-  yrurtia: { id:'yrurtia', name:'Museo Casa de Yrurtia', cat:'attr', lat:-34.5572, lon:-58.4554, area:'Belgrano', address:"O'Higgins 2390", hours:'Qua–Sex 10h/11h–18h · Sáb/Dom 11h–19h', dur:'1h', minDur:60, env:'❄️/🌳 Casa-ateliê', costBrl:0, priceLabel:'Grátis', metro:'3 quadras do Museo Sarmiento', desc:'Casa-ateliê de escultura com jardim sombreado lindíssimo em Belgrano!' },
-  river: { id:'river', name:'Museo River Plate & Monumental (Opcional)', cat:'attr', lat:-34.5453, lon:-58.4497, area:'Núñez', address:'Av. Figueroa Alcorta 7509', hours:'Diário 10h–19h (tour até 17h)', dur:'1h30', minDur:90, env:'❄️/🏟️ Opcional futebol', costBrl:204, priceLabel:'R$ 204 casal (ARS 58k+)', metro:'15 min a pé do Barrio Chino (caminho do Ness!)', desc:'Opcional para fãs de futebol (desmarcado por padrão p/ manter R$ 7k).' },
+  colonia: { id:'colonia', name:'Colonia del Sacramento (Já Pago!)', cat:'attr', xO:824, yO:431, area:'Uruguai', address:'Terminal Buquebus / Colonia Express', hours:'Qui 17/12 (chegar 1h antes p/ imigração!)', dur:'Dia todo', minDur:480, env:'⛴️ Bate-volta', costBrl:0, priceLabel:'Já pago c/ almoço', metro:'Buquebus: Linha E → Catalinas (Colonia Express: Uber na ida)', desc:'Chegar ~1h antes p/ imigração. Levar passaporte ou RG (< 10 anos) + cartão/dinheiro p/ extras no Uruguai.', mapsQuery:'Colonia del Sacramento Uruguay' },
+  larreta: { id:'larreta', name:'Museo Larreta + Barrio Chino', cat:'attr', lat:-34.5578, lon:-58.4503, area:'Belgrano', address:'Av. Juramento 2291 / Arribeños 2200', hours:'Larreta Seg/Qua–Dom 11h–19h · VíaViva até 2h', dur:'2h', minDur:120, env:'❄️/🌳 Casarão + Bairro', costBrl:70, priceLabel:'R$ 70 casal (Larreta ARS 20k)', metro:'Linha D → Juramento (12 min!) + 5–6 quadras', desc:'11h Museo Larreta (jardim andaluz — abre 11h na sexta!) + almoço/lojas no Barrio Chino.' },
+  sarmiento: { id:'sarmiento', name:'Museo Histórico Sarmiento', cat:'attr', lat:-34.5608, lon:-58.4545, area:'Belgrano', address:'Cuba 2079', hours:'Qua–Dom 13h–19h', dur:'1h', minDur:60, env:'❄️ Climatizado', costBrl:0, priceLabel:'Grátis', metro:'~11 min do Barrio Chino (1 quadra da estação Juramento)', desc:'Prédio histórico lindo do século XIX com ar-condicionado — preenche perfeito a tarde!' },
+  yrurtia: { id:'yrurtia', name:'Museo Casa de Yrurtia', cat:'attr', lat:-34.5572, lon:-58.4554, area:'Belgrano', address:"O'Higgins 2390", hours:'Qua–Sex 10h/11h–18h · Sáb/Dom 11h–19h', dur:'1h', minDur:60, env:'❄️/🌳 Casa-ateliê', costBrl:0, priceLabel:'Grátis', metro:'~7 min a pé do Museo Sarmiento', desc:'Casa-ateliê de escultura com jardim sombreado lindíssimo em Belgrano!' },
+  river: { id:'river', name:'Museo River Plate & Monumental (Opcional)', cat:'attr', lat:-34.5453, lon:-58.4497, area:'Núñez', address:'Av. Figueroa Alcorta 7509', hours:'Diário 10h–19h (tour até 17h)', dur:'1h30', minDur:90, env:'❄️/🏟️ Opcional futebol', costBrl:204, priceLabel:'R$ 204 casal (ARS 58k+)', metro:'~23 min a pé do Barrio Chino', desc:'Opcional para fãs de futebol (desmarcado por padrão p/ manter R$ 7k).' },
   caminito: { id:'caminito', name:'La Boca: Caminito, Proa & Quinquela', cat:'attr', lat:-34.6394, lon:-58.3626, area:'La Boca', address:'Av. Pedro de Mendoza 1929', hours:'Proa Qua–Dom 12h–19h · Quinquela Ter–Dom', dur:'3h', minDur:180, env:'☀️/❄️ Rua + 2 museus', costBrl:119, priceLabel:'R$ 119 casal (Proa 49 + Quinquela 70)', metro:'Ônibus 152 direto da Plaza Italia', desc:'Circular APENAS no corredor turístico movimentado; entrar nos museus quando bater o sol!' },
-  usina: { id:'usina', name:'Usina del Arte', cat:'attr', lat:-34.6288, lon:-58.3568, area:'La Boca', address:'Agustín R. Caffarena 1', hours:'SÓ Sáb 14h–20h e Dom 11h–20h', dur:'1h15', minDur:75, env:'❄️ Climatizado', costBrl:0, priceLabel:'Grátis', metro:'Ônibus 152 ou Uber curto do Caminito', desc:'Antiga usina florentina transformada em centro cultural climatizado.' },
+  usina: { id:'usina', name:'Usina del Arte', cat:'attr', lat:-34.6288, lon:-58.3568, area:'La Boca', address:'Agustín R. Caffarena 1', hours:'SÓ Sáb 14h–20h e Dom 11h–20h', dur:'1h15', minDur:75, env:'❄️ Climatizado', costBrl:0, priceLabel:'Grátis', metro:'Ônibus 152 ou Uber curto do Caminito (NÃO ir a pé!)', desc:'Antiga usina florentina transformada em centro cultural climatizado. Ir de ônibus ou Uber do Caminito (~22 min se fosse a pé fora da área turística).' },
 
-  // RESTAURANTS (ALL 13 AUDITED + HAPPY HOUR OPTIONS)
-  preferido: { id:'preferido', name:'El Preferido de Palermo', cat:'rest', lat:-34.5872, lon:-58.4287, area:'Palermo Soho', address:'Jorge Luis Borges 2108', hours:'Diário', costBrl:380, priceLabel:'~R$ 380 casal (dividindo milanesa)', priceArs:'ARS 108.000–160.000 casal', metro:'7 min a pé do apê', desc:'RESERVAR ANTES! Milanesa bife de chorizo gigante (~ARS 51k–57k) dá para dividir com acomp.' },
-  maravilla: { id:'maravilla', name:'Parrilla Maravilla', cat:'rest', lat:-34.5861, lon:-58.4310, area:'Palermo', address:'Godoy Cruz 1740', hours:'Noite / FDS', costBrl:400, priceLabel:'~R$ 400 casal', priceArs:'ARS 100.000–150.000+ casal', metro:'12 min a pé do apê', desc:'Neo-bodegón badalado com carnes top e vitrine de vinhos.' },
-  nico: { id:'nico', name:'El Boliche de Nico', cat:'rest', lat:-34.5906, lon:-58.4242, area:'Palermo', address:'José A. Cabrera 4399', hours:'Almoço e jantar', costBrl:210, priceLabel:'~R$ 210 casal', priceArs:'ARS 50.000–70.000 casal', metro:'12 min a pé do apê', desc:'Parrilla raiz, porções enormes e preço ótimo.' },
-  sanabria: { id:'sanabria', name:'Parrilla Sanabria Palermo', cat:'rest', lat:-34.5920, lon:-58.4265, area:'Palermo', address:'Gascón 1488', hours:'Almoço e jantar', costBrl:220, priceLabel:'~R$ 220 casal', priceArs:'ARS 50.000–80.000 casal', metro:'15 min a pé do apê', desc:'Clássica de bairro com excelente custo-benefício.' },
-  bellagamba: { id:'bellagamba', name:'Bellagamba Bodegón', cat:'rest', lat:-34.5898, lon:-58.4298, area:'Palermo Soho', address:'Armenia 1242', hours:'Diário', costBrl:200, priceLabel:'~R$ 200 casal', priceArs:'ARS 50.000–75.000 casal', metro:'15 min a pé do apê', desc:'Milanesas enormes p/ dividir e NÃO cobra serviço de mesa!' },
-  brigada: { id:'brigada', name:'La Brigada', cat:'rest', lat:-34.6192, lon:-58.3734, area:'San Telmo', address:'Estados Unidos 465', hours:'Almoço e jantar', costBrl:320, priceLabel:'~R$ 320 casal (US$ 45–70)', priceArs:'ARS 74.000–115.500 casal', metro:'Linha C → Independencia', desc:'Clássica de San Telmo (bife cortado com colher). Dividir corte + guarnição mantém ~R$ 320.' },
-  cuartito: { id:'cuartito', name:'El Cuartito', cat:'rest', lat:-34.5982, lon:-58.3854, area:'Centro / Retiro', address:'Talcahuano 937', hours:'Ter–Dom (checar seg)', costBrl:220, priceLabel:'~R$ 220 casal', priceArs:'ARS 55.000–75.000 casal', metro:'Linha D → Tribunales / Callao', desc:'Pizzaria lendária de 1934 (fugazzeta rellena + fainá).' },
-  cabrera: { id:'cabrera', name:'La Cabrera (HH 40% OFF)', cat:'rest', lat:-34.5887, lon:-58.4294, area:'Palermo Soho', address:'José A. Cabrera 5127', hours:'HH 18h30–20h todo dia', costBrl:280, priceLabel:'~R$ 280 casal no HH (sem HH R$ 450+)', priceArs:'ARS 70.000–110.000 HH', metro:'16 min a pé do apê', desc:'🏷️ 40% OFF na carta! Anotar nome às 12h presencialmente e liberar mesa às 20h.' },
-  cuatro: { id:'cuatro', name:'Cuatro Perros Un Livin', cat:'rest', lat:-34.5892, lon:-58.4268, area:'Palermo Soho', address:'José A. Cabrera 4723', hours:'Noite', costBrl:360, priceLabel:'~R$ 360 casal', priceArs:'ARS 90.000–150.000+ casal', metro:'14 min a pé do apê', desc:'Bistrô super intimista com pratos autorais para compartilhar.' },
-  santos: { id:'santos', name:'Santos Manjares (15% Cash)', cat:'rest', lat:-34.5978, lon:-58.3802, area:'Centro / Retiro', address:'Paraguay 938', hours:'Almoço e jantar', costBrl:270, priceLabel:'~R$ 270 casal (c/ 15% cash)', priceArs:'ARS 76.000–90.000 casal', metro:'Linha D → Tribunales / San Martín', desc:'🏷️ Sem reserva; ~15% OFF pagando em dinheiro (efectivo)!' },
+  // RESTAURANTS (exact coords + Duo Gourmet / HH options)
+  preferido: { id:'preferido', name:'El Preferido de Palermo', cat:'rest', lat:-34.5873, lon:-58.4276, area:'Palermo Soho', address:'Jorge Luis Borges 2108', hours:'Diário', costBrl:380, priceLabel:'~R$ 380 casal (dividindo milanesa)', priceArs:'ARS 108.000–160.000 casal', metro:'~11 min a pé do apê', desc:'RESERVAR ANTES! Milanesa bife de chorizo gigante (~ARS 51k–57k) dá para dividir com acomp.' },
+  maravilla: { id:'maravilla', name:'Parrilla Maravilla', cat:'rest', lat:-34.5861, lon:-58.4310, area:'Palermo', address:'Godoy Cruz 1740', hours:'Noite / FDS', costBrl:400, priceLabel:'~R$ 400 casal', priceArs:'ARS 100.000–150.000+ casal', metro:'~15 min a pé do apê', desc:'Neo-bodegón badalado com carnes top e vitrine de vinhos.' },
+  nico: { id:'nico', name:'El Boliche de Nico', cat:'rest', lat:-34.59415, lon:-58.42602, area:'Palermo', address:'José A. Cabrera 4399', hours:'Almoço e jantar', costBrl:210, priceLabel:'~R$ 210 casal', priceArs:'ARS 50.000–70.000 casal', metro:'~15–18 min a pé do apê', desc:'Parrilla raiz, porções enormes e preço ótimo.' },
+  sanabria: { id:'sanabria', name:'Parrilla Sanabria Palermo', cat:'rest', lat:-34.5932, lon:-58.4294, area:'Palermo', address:'Gascón 1488', hours:'Almoço e jantar', costBrl:220, priceLabel:'~R$ 220 casal', priceArs:'ARS 50.000–80.000 casal', metro:'~16–18 min a pé do apê', desc:'Clássica de bairro com excelente custo-benefício.' },
+  bellagamba: { id:'bellagamba', name:'Bellagamba Bodegón', cat:'rest', lat:-34.5956, lon:-58.4357, area:'Palermo Soho', address:'Armenia 1242', hours:'Diário', costBrl:200, priceLabel:'~R$ 200 casal', priceArs:'ARS 50.000–75.000 casal', metro:'~17–22 min a pé do apê', desc:'Milanesas enormes p/ dividir e NÃO cobra serviço de mesa!' },
+  brigada: { id:'brigada', name:'La Brigada', cat:'rest', lat:-34.6192, lon:-58.3734, area:'San Telmo', address:'Estados Unidos 465', hours:'Almoço e jantar', costBrl:320, priceLabel:'~R$ 320 casal (US$ 45–70)', priceArs:'ARS 74.000–115.500 casal', metro:'~3 min a pé da Plaza Dorrego', desc:'Clássica de San Telmo (bife cortado com colher). Dividir corte + guarnição mantém ~R$ 320.' },
+  cuartito: { id:'cuartito', name:'El Cuartito (Fecha segunda!)', cat:'rest', lat:-34.5982, lon:-58.3854, area:'Centro / Retiro', address:'Talcahuano 937', hours:'Ter–Dom 12h30–00h30 (FECHA SEG!)', costBrl:220, priceLabel:'~R$ 220 casal', priceArs:'ARS 55.000–75.000 casal', metro:'Linha D → Tribunales / Callao', desc:'⚠️ Fecha às segundas! Pizzaria lendária de 1934 (boa para ir de terça a domingo).' },
+  cabrera: { id:'cabrera', name:'La Cabrera (HH 40% OFF)', cat:'rest', lat:-34.58781, lon:-58.42580, area:'Palermo Soho', address:'José A. Cabrera 5127', hours:'HH 18h30–20h todo dia', costBrl:280, priceLabel:'~R$ 280 casal no HH (sem HH R$ 450+)', priceArs:'ARS 70.000–110.000 HH', metro:'~10–13 min a pé do apê', desc:'🏷️ 40% OFF na carta! Anotar nome presencialmente às 12h (ou checar WhatsApp +54 9 11 6875-4000) e liberar mesa às 20h.' },
+  cuatro: { id:'cuatro', name:'Cuatro Perros Un Livin', cat:'rest', lat:-34.5892, lon:-58.4268, area:'Palermo Soho', address:'José A. Cabrera 4723', hours:'Noite', costBrl:360, priceLabel:'~R$ 360 casal', priceArs:'ARS 90.000–150.000+ casal', metro:'~12 min a pé do apê', desc:'Bistrô super intimista com pratos autorais para compartilhar.' },
+  santos: { id:'santos', name:'Santos Manjares (15% Cash)', cat:'rest', lat:-34.5978, lon:-58.3802, area:'Centro / Retiro', address:'Paraguay 938', hours:'Almoço e jantar', costBrl:270, priceLabel:'~R$ 270 casal (c/ 15% cash)', priceArs:'ARS 76.000–90.000 casal', metro:'~26 min da Plaza de Mayo (Linha D Tribunales)', desc:'🏷️ Sem reserva; ~15% OFF pagando em dinheiro (efectivo). Fica no Retiro!' },
   campaso: { id:'campaso', name:'Campaso Parrilla ("Compaso")', cat:'rest', lat:-34.6092, lon:-58.3800, area:'Centro / Monserrat', address:'Bernardo de Irigoyen 82', hours:'Almoço e jantar', costBrl:210, priceLabel:'~R$ 210 casal', priceArs:'ARS 50.000–70.000 casal', metro:'Linha A → Lima / C → Av. de Mayo', desc:'Menu porteño completo super honesto no Centro.' },
-  nacional: { id:'nacional', name:'El Nacional Bodegón', cat:'rest', lat:-34.6105, lon:-58.3735, area:'Centro / Monserrat', address:'Bolívar 220', hours:'Seg–Sex até 19h/20h · Sáb almoço (fecha dom)', costBrl:135, priceLabel:'~R$ 135 casal', priceArs:'ARS 30.000–45.000 casal', metro:'Linha D → Catedral (2 quadras)', desc:'O campeão de economia! Milanesa a la fugazzeta gigante.' },
-  ness: { id:'ness', name:'Ness (Guia Michelin)', cat:'rest', lat:-34.5458, lon:-58.4635, area:'Núñez', address:'Grecia 3691', hours:'Ter–Sáb 12h–15h e noite', costBrl:420, priceLabel:'~R$ 420 casal (platitos/vinho)', priceArs:'ARS 120.000–200.000+ casal', metro:'Linha D → Congreso Tucumán / a pé Barrio Chino', desc:'RESERVAR SALÃO! Cozinha na brasa incrível (ou bar de vinhos na frente sem reserva).' },
+  nacional: { id:'nacional', name:'El Nacional Bodegón', cat:'rest', lat:-34.6105, lon:-58.3735, area:'Centro / Monserrat', address:'Bolívar 220', hours:'Seg–Sex até 19h/20h · Sáb almoço (fecha dom)', costBrl:135, priceLabel:'~R$ 135 casal', priceArs:'ARS 30.000–45.000 casal', metro:'~7 min a pé da Plaza de Mayo!', desc:'O campeão de economia! Milanesa a la fugazzeta gigante colada na Plaza de Mayo.' },
+  ness: { id:'ness', name:'Ness (Guia Michelin)', cat:'rest', lat:-34.5458, lon:-58.4635, area:'Núñez', address:'Grecia 3691', hours:'Ter–Sáb 12h–15h e noite', costBrl:420, priceLabel:'~R$ 420 casal (platitos/vinho)', priceArs:'ARS 120.000–200.000+ casal', metro:'Linha D → Congreso Tucumán (~19 min a pé ou Uber curto)', desc:'RESERVAR SALÃO! Cozinha na brasa incrível (ou bar de vinhos na frente sem reserva).' },
 
-  // EXTRA HAPPY HOUR RESTAURANTS (not in user's 13, offered as bonus HH choices!)
-  lodejesus: { id:'lodejesus', name:'Lo de Jesús (30% Almoço)', cat:'rest', lat:-34.5880, lon:-58.4318, area:'Palermo Soho', address:'Gurruchaga 1406', hours:'Almoço Seg–Sex 30% OFF', costBrl:240, priceLabel:'~R$ 240 casal (c/ 30% almoço)', priceArs:'ARS 68.000–95.000 casal', metro:'Mesma rua do apê (10 quadras)', desc:'🏷️ Parrilla clássica com 30% OFF no almoço seg–sex (checar cartão/meio elegível).' },
-  bilbao: { id:'bilbao', name:'Bilbao Tapas (HH Vermut)', cat:'rest', lat:-34.5877, lon:-58.4275, area:'Palermo Soho', address:'Thames e Costa Rica', hours:'Tarde / Noite', costBrl:210, priceLabel:'~R$ 210 casal', priceArs:'ARS 55.000–75.000 casal', metro:'8 min a pé do apê', desc:'🏷️ Bar de tapas espanholas com dias de 2x1 em vermouth e gin tônica.' },
-  quotidiano: { id:'quotidiano', name:'Il Quotidiano (2x1 16h–20h)', cat:'rest', lat:-34.5890, lon:-58.3936, area:'Recoleta Mall', address:'Vicente López 2050', hours:'2x1 drinques 16h–20h', costBrl:230, priceLabel:'~R$ 230 casal', priceArs:'ARS 60.000–80.000 casal', metro:'Ao lado do Cemitério Recoleta', desc:'🏷️ Massas artesanais excelentes + 2x1 em drinques até 20h.' },
+  // EXTRA HAPPY HOUR & DUO GOURMET RESTAURANTS
+  lodejesus: { id:'lodejesus', name:'Lo de Jesús (30% Almoço)', cat:'rest', lat:-34.5880, lon:-58.4318, area:'Palermo Soho', address:'Gurruchaga 1406', hours:'Almoço Seg–Sex 30% OFF', costBrl:240, priceLabel:'~R$ 240 casal (c/ 30% almoço)', priceArs:'ARS 68.000–95.000 casal', metro:'Mesma rua do apê (~18 min a pé)', desc:'🏷️ Parrilla clássica com 30% OFF no almoço seg–sex (checar cartão/meio elegível).' },
+  bilbao: { id:'bilbao', name:'Bilbao Tapas (HH Vermut)', cat:'rest', lat:-34.5877, lon:-58.4275, area:'Palermo Soho', address:'Thames e Costa Rica', hours:'Tarde / Noite', costBrl:210, priceLabel:'~R$ 210 casal', priceArs:'ARS 55.000–75.000 casal', metro:'~12 min a pé do apê', desc:'🏷️ Bar de tapas espanholas com dias de 2x1 em vermouth e gin tônica.' },
+  quotidiano: { id:'quotidiano', name:'Il Quotidiano (2x1 16h–20h)', cat:'rest', lat:-34.5890, lon:-58.3936, area:'Recoleta Mall', address:'Vicente López 2050', hours:'Diário · 2x1 drinques 16h–20h', costBrl:230, priceLabel:'~R$ 230 casal', priceArs:'ARS 60.000–80.000 casal', metro:'Ao lado do Cemitério Recoleta (~10 min a pé da Biblioteca)', desc:'🏷️ Massas artesanais excelentes na Recoleta + 2x1 em drinques até 20h.' },
+  muye_duo: { id:'muye_duo', name:'Muyè Cocina & Café (Duo Gourmet 2×1)', cat:'rest', lat:-34.5905, lon:-58.3932, area:'Recoleta', address:'Ayacucho 1563', hours:'Almoço ~12h–15h · Jantar ~19h30–23h30 (checar app)', costBrl:150, priceLabel:'~R$ 150 casal (c/ Duo 2×1)', priceArs:'~ARS 42.000 casal c/ Duo', metro:'Perto do Cemitério Recoleta', desc:'🍷 Parceiro Duo Gourmet (2×1 no prato principal) — confirmar turnos no app!' },
+  dona_tota_duo: { id:'dona_tota_duo', name:'Parrilla Doña Tota (Duo Gourmet 2×1)', cat:'rest', lat:-34.58965, lon:-58.42831, area:'Palermo Soho', address:'Costa Rica 4486', hours:'Seg–Dom 12h–17h / 17h–23h59 (checar app)', costBrl:140, priceLabel:'~R$ 140 casal (c/ Duo 2×1)', priceArs:'~ARS 40.000 casal c/ Duo', metro:'~14 min a pé do apê', desc:'🍷 Parrilla parceira Duo Gourmet 2×1! Boa opção econômica caso dispensem El Preferido.' },
+  canton_duo: { id:'canton_duo', name:'Cantón Chifa (Duo Gourmet 2×1)', cat:'rest', lat:-34.58581, lon:-58.42524, area:'Palermo Soho', address:'Guatemala 4778', hours:'Dom / Seg / Ter noite no guia (checar app)', costBrl:170, priceLabel:'~R$ 170 casal (c/ Duo 2×1)', priceArs:'~ARS 48.000 casal c/ Duo', metro:'~7 min a pé do apê!', desc:'🍷 Parceiro Duo Gourmet mais perto do apê! Culinária peruano-chinesa (checar turnos).' },
 
-  // SNACKS (ALL 7)
-  rapanui: { id:'rapanui', name:'Rapanui (Obrigatório!)', cat:'snack', lat:-34.5892, lon:-58.4220, area:'Palermo Soho', address:'Malabia 2014', hours:'Diário até tarde', costBrl:60, priceLabel:'~R$ 60 casal (Franuí + sorvete)', priceArs:'Franuí ARS 7.850–8.600', metro:'8–10 min a pé do apê', desc:'Parada obrigatória: sorvete artesanal + Franuí!' },
-  lasrojas: { id:'lasrojas', name:'Empanadas Las Rojas', cat:'snack', lat:-34.5812, lon:-58.4368, area:'Palermo Hollywood', address:'Dr. Emilio Ravignani 1871', hours:'Ter–Dom', costBrl:105, priceLabel:'R$ 105 (6 empanadas)', priceArs:'ARS 5.000 un. · 30.000 meia dúzia', metro:'18 min a pé / Min. Carranza', desc:'Empanadas tucumanas premiadas, ótimas para noite leve.' },
-  vinnies: { id:'vinnies', name:"Vinnie's Pizzas y Empanadas", cat:'snack', lat:-34.5818, lon:-58.4125, area:'Palermo', address:'Av. Cerviño 3371 / Arenales 3191', hours:'Diário', costBrl:75, priceLabel:'~R$ 75 casal (4 empanadas)', priceArs:'ARS 4.800 un.', metro:'10–12 min a pé do apê', desc:'Rápido e econômico para lanches ou delivery.' },
+  // SNACKS (ALL 7 + TORONTO/TORTONI COFFEE)
+  rapanui: { id:'rapanui', name:'Rapanui (Obrigatório!)', cat:'snack', lat:-34.5880, lon:-58.42862, area:'Palermo Soho', address:'Malabia 2014', hours:'Diário até tarde', costBrl:60, priceLabel:'~R$ 60 casal (Franuí + sorvete)', priceArs:'Franuí ARS 7.850–8.600', metro:'~8–12 min a pé do apê (do Planetário ir de Uber ~10 min!)', desc:'Parada obrigatória: sorvete artesanal + Franuí!' },
+  lasrojas: { id:'lasrojas', name:'Empanadas Las Rojas', cat:'snack', lat:-34.5812, lon:-58.4368, area:'Palermo Hollywood', address:'Dr. Emilio Ravignani 1871', hours:'Ter–Dom', costBrl:105, priceLabel:'R$ 105 (6 empanadas)', priceArs:'ARS 5.000 un. · 30.000 meia dúzia', metro:'~27 min a pé / Linha D Min. Carranza', desc:'Empanadas tucumanas premiadas, ótimas para noite leve.' },
+  vinnies: { id:'vinnies', name:"Vinnie's Pizzas y Empanadas", cat:'snack', lat:-34.5818, lon:-58.4125, area:'Palermo', address:'Av. Cerviño 3371 / Arenales 3191', hours:'Diário', costBrl:75, priceLabel:'~R$ 75 casal (4 empanadas)', priceArs:'ARS 4.800 un.', metro:'~15 min a pé do apê', desc:'Rápido e econômico para lanches ou delivery.' },
   capochetta: { id:'capochetta', name:'Capochetta Paninoteca', cat:'snack', lat:-34.6038, lon:-58.3845, area:'Centro (Corrientes)', address:'Av. Corrientes 1282', hours:'Tarde / noite', costBrl:125, priceLabel:'R$ 121–128 (combo 2 sanduíches)', priceArs:'ARS 34.600–36.400 (2 un.)', metro:'Linha D → 9 de Julio', desc:'Sanduíches italianos que descem na cestinha!' },
-  guerrin: { id:'guerrin', name:'Güerrín (Balcão)', cat:'snack', lat:-34.6039, lon:-58.3860, area:'Centro (Corrientes)', address:'Av. Corrientes 1368', hours:'Diário 11h–01h+', costBrl:45, priceLabel:'~R$ 45 casal (2 fatias + refri)', priceArs:'Fatia ARS 3.700–3.900', metro:'Linha D → 9 de Julio', desc:'Comer de pé no balcão da frente para experimentar sem pesar!' },
-  kentucky: { id:'kentucky', name:'Kentucky Pizzería', cat:'snack', lat:-34.5842, lon:-58.4218, area:'Palermo / Plaza Italia', address:'Av. Santa Fe 4200', hours:'Até tarde', costBrl:65, priceLabel:'~R$ 65 casal (fatias/bebida)', priceArs:'Pizza grande ARS 35,5k–47,5k', metro:'Plaza Italia', desc:'Clássica de esquina pós-Colonia.' },
+  guerrin: { id:'guerrin', name:'Güerrín (Balcão)', cat:'snack', lat:-34.6039, lon:-58.3860, area:'Centro (Corrientes)', address:'Av. Corrientes 1368', hours:'Diário 11h–01h+', costBrl:45, priceLabel:'~R$ 45 casal (2 fatias + refri)', priceArs:'Fatia ARS 3.700–3.900', metro:'~7 min do Obelisco (Linha D → 9 de Julio)', desc:'Comer de pé no balcão da frente para experimentar sem pesar!' },
+  kentucky: { id:'kentucky', name:'Kentucky Pizzería', cat:'snack', lat:-34.5842, lon:-58.4218, area:'Palermo / Plaza Italia', address:'Av. Santa Fe 4200', hours:'Até tarde', costBrl:65, priceLabel:'~R$ 65 casal (fatias/bebida)', priceArs:'Pizza grande ARS 35,5k–47,5k', metro:'Plaza Italia (~5 min do apê!)', desc:'Clássica de esquina pós-Colonia.' },
   paulin: { id:'paulin', name:'Famoso Bar Paulín + Café Tortoni', cat:'snack', lat:-34.6042, lon:-58.3755, area:'Centro / Monserrat', address:'Sarmiento 635 / Av. de Mayo 825', hours:'Paulín seg–sex · Tortoni diário', costBrl:125, priceLabel:'~R$ 125 casal (lanche/café)', priceArs:'Sanduíche ~ARS 13k–25k', metro:'Linha D → Catedral / A → Lima', desc:'Sanduíches na barra em U do Paulín ou café histórico no Tortoni.' },
+  tortoni_cafe: { id:'tortoni_cafe', name:'Café Rápido no Tortoni (ou Sem Lanche)', cat:'snack', lat:-34.6088, lon:-58.3782, area:'Centro / Monserrat', address:'Av. de Mayo 825', hours:'Diário 08h–21h', costBrl:65, priceLabel:'~R$ 65 casal (café + medialunas)', priceArs:'~ARS 18.000 casal', metro:'~7 min a pé do El Nacional / Plaza de Mayo', desc:'Opção leve pós-almoço no El Nacional: só um café c/ churros ou medialunas no salão histórico.' },
+  sem_lanche: { id:'sem_lanche', name:'Sem lanche extra (já jantamos/almoçamos)', cat:'snack', lat:-34.6037, lon:-58.3815, area:'Centro', address:'Av. Corrientes / Centro', hours:'Opcional', costBrl:0, priceLabel:'R$ 0', metro:'Opcional', desc:'Mantém o passeio leve sem somar comida duplicada no orçamento.' },
   mercado_st: { id:'mercado_st', name:'Mercado de San Telmo (Petiscos)', cat:'snack', lat:-34.6202, lon:-58.3733, area:'San Telmo', address:'Bolívar 970', hours:'Diário 9h–20h', costBrl:95, priceLabel:'~R$ 95 casal (choripán/empanadas)', priceArs:'ARS 25.000–30.000', metro:'Linha C → Independencia', desc:'Ótimo para petiscar de manhã enquanto curtem a feira!' },
   viaviva: { id:'viaviva', name:'Barrio Chino / Pasaje VíaViva', cat:'snack', lat:-34.5572, lon:-58.4495, area:'Belgrano', address:'Arribeños 2200', hours:'Diário (VíaViva até tarde)', costBrl:110, priceLabel:'~R$ 110 casal (street food)', priceArs:'ARS 28.000–35.000', metro:'Linha D → Juramento', desc:'Almoço leve de comidinhas asiáticas para guardar espaço pro Ness!' },
   parque_snack: { id:'parque_snack', name:'Lanche no Parque de la Costa', cat:'snack', lat:-34.4251, lon:-58.5797, xO:824, yO:104, area:'Tigre', address:'Vivanco 1509', hours:'Durante o parque', costBrl:100, priceLabel:'~R$ 100 casal', priceArs:'ARS 28.000', metro:'No parque', desc:'Lanche rápido entre as montanhas-russas.' },
   la_boca_snack: { id:'la_boca_snack', name:'Almoço/Lanche pós-La Boca', cat:'snack', lat:-34.6180, lon:-58.3680, area:'La Boca / Madero', address:'Caminito / Puerto Madero', hours:'Tarde', costBrl:120, priceLabel:'~R$ 120 casal', priceArs:'ARS 34.000', metro:'Ônibus 152', desc:'Lanche rápido antes de voltar para as compras em Palermo.' },
 
-  // NIGHT: TANGO & THE HOLE BAR
-  madero_tango: { id:'madero_tango', name:'Madero Tango (Solo Show)', cat:'night', lat:-34.6155, lon:-58.3610, area:'Puerto Madero', address:'Alicia Moreau de Justo 2150', hours:'Noite', costBrl:300, priceLabel:'~R$ 300 casal (US$ 25–30/p)', priceArs:'ARS 82k–99k casal', metro:'Linha E → Correo Central / Uber curto', desc:'Show a grande escala sem jantar — opção mais econômica p/ manter R$ 7k!' },
-  tortoni_tango: { id:'tortoni_tango', name:'Café Tortoni (Sensaciones Tango)', cat:'night', lat:-34.6088, lon:-58.3782, area:'Centro', address:'Av. de Mayo 825', hours:'18h / 20h / 22h (reservar!)', costBrl:360, priceLabel:'~R$ 360 casal (US$ 30–35/p)', priceArs:'ARS 100k–115k casal', metro:'Linha A → Lima / D → Catedral', desc:'Show intimista no subsolo histórico (sem jantar!).' },
-  piazzolla: { id:'piazzolla', name:'Piazzolla Tango (Solo Show)', cat:'night', lat:-34.6052, lon:-58.3749, area:'Centro', address:'Florida 165 (Galería Güemes)', hours:'Noite', costBrl:600, priceLabel:'~R$ 600 casal (US$ 50–60/p)', priceArs:'ARS 165k–198k casal', metro:'Linha D → Catedral', desc:'Teatro art nouveau deslumbrante (sobe um pouco o teto de R$ 7k).' },
-  thehole: { id:'thehole', name:'The Hole Bar (Temático Alcatraz)', cat:'night', lat:-34.5884, lon:-58.4283, area:'Palermo Soho', address:'Armenia 1743', hours:'Seg–Sáb 20h–03h/04h (fecha dom)', costBrl:180, priceLabel:'~R$ 180 casal (drinks · c/ comida R$ 249+)', priceArs:'ARS 51.000–71.000+', metro:'6 min a pé de Gurruchaga 2440!', desc:'RESERVAR em theholeba.com / Meitre! Bar de prisão inspirado em Alcatraz com DJ após 00h.' }
+  // NIGHT: BALADAS & THE HOLE BAR (Sem Tango!)
+  kika: { id:'kika', name:'Balada Kika Club (Terça Fiesta Hype)', cat:'night', lat:-34.5862, lon:-58.4331, area:'Palermo Soho', address:'Honduras 5339', hours:'Ter–Sáb 00h30–06h (terças Fiesta Hype)', costBrl:180, priceLabel:'~R$ 180 casal (lista/entrada + 2 drinks)', priceArs:'Entrada ARS 10k–20k + drinks', metro:'~15–18 min a pé ou Uber 5 min', desc:'Principal balada aberta às terças em Palermo! Hip-hop, reggaeton, pop/eletrônica. Pegar lista VIP no IG p/ desconto/free pass até ~01h30–02h.' },
+  baires_ciclo: { id:'baires_ciclo', name:'Bares c/ Música / Ciclo em Palermo', cat:'night', lat:-34.5880, lon:-58.4275, area:'Palermo Soho', address:'Região Plaza Serrano / Gorriti', hours:'Terça noite (até ~02h–03h)', costBrl:140, priceLabel:'~R$ 140 casal (drinks)', priceArs:'~ARS 40.000 casal', metro:'~10–14 min a pé do apê', desc:'Alternativa mais tranquila à balada: drinks e som ao vivo / DJ em Palermo Soho.' },
+  niceto: { id:'niceto', name:'Niceto Club (Sex/Sáb/Qua–Dom)', cat:'night', lat:-34.5843, lon:-58.4347, area:'Palermo Hollywood', address:'Av. Cnel. Niceto Vega 5510', hours:'Qua–Dom (pico Sex/Sáb)', costBrl:220, priceLabel:'~R$ 220 casal (entrada + drink)', priceArs:'Entrada ARS 10k–30k/p', metro:'~18 min a pé ou Uber 6 min', desc:'Templo de festas pop, indie, hip-hop e eletrônica em Palermo (ótimo p/ esticar na Sexta pós-The Hole!).' },
+  crobar: { id:'crobar', name:'Crobar (Eletrônica Sex/Sáb)', cat:'night', lat:-34.5714, lon:-58.4194, area:'Bosques de Palermo', address:'Paseo de la Infanta (Arcos)', hours:'Sex e Sáb 00h–06h+', costBrl:300, priceLabel:'~R$ 300+ casal (Passline/Bombo)', priceArs:'Entrada ARS 25k–50k+/p', metro:'~18 min a pé ou Uber 5 min', desc:'Clube icônico de techno/house nos arcos de Palermo (funciona Sexta e Sábado).' },
+  sem_balada: { id:'sem_balada', name:'Noite Livre / Só Caminhada & Descanso', cat:'night', lat:-34.5852, lon:-58.4208, area:'Palermo', address:'Gurruchaga 2440', hours:'Noite', costBrl:0, priceLabel:'R$ 0 (economiza p/ Sexta!)', priceArs:'ARS 0', metro:'No apê', desc:'Se preferirem deixar a festa só para sexta à noite no The Hole Bar + after em Palermo.' },
+  thehole: { id:'thehole', name:'The Hole Bar (Temático Alcatraz)', cat:'night', lat:-34.5888, lon:-58.4283, area:'Palermo Soho', address:'Armenia 1743', hours:'Seg–Sáb 20h–03h/04h (DJ após 00h!)', costBrl:180, priceLabel:'~R$ 180 casal (drinks · c/ comida R$ 249+)', priceArs:'ARS 51.000–71.000+', metro:'~11 min a pé de Gurruchaga 2440!', desc:'RESERVAR em theholeba.com / Meitre! Bar de prisão inspirado em Alcatraz com DJ após 00h.' }
 };
 
 // CHRONOLOGICAL STEP-BY-STEP DAY PLANNER
 const DAY_PLANS = [
   {
-    id: 1, title: 'Dia 1 · Sex 11/12', subtitle: 'Chegada + Palermo a Pé', color: '#e11d48',
-    metro: '08h Pouso AEP → Uber ao apê (15m). Depois, o dia inteiro 100% A PÉ!',
-    alert: 'Check-in às 12h (deixar malas antes). Planetário JÁ COMPRADO para 17h00 — chegar às 16h40!',
+    id: 1, title: 'Dia 1 · Sex 11/12', subtitle: 'Chegada + Palermo + Mercado', color: '#e11d48',
+    metro: '08h Pouso AEP → Uber ao apê (15–20m). Botânico/Evita a pé; Planetário → Rapanui de Uber (~10m · 40m se fosse a pé).',
+    alert: 'Check-in às 12h. Planetário JÁ COMPRADO para 17h00 (chegar 16h40!). Sem Jardín Japonés (fecha 18h45); encaixar mercado rápido p/ café da manhã.',
     slots: [
-      { type:'pause', time:'08:00–10:15', move:'🚕 Uber 15 min do AEP até Gurruchaga 2440', title:'✈️ Pouso AEP + Guardar Malas + Café da Manhã', todo:'Guardar bagagens na recepção ou locker da Plaza Italia e tomar um café tranquilo por perto.' },
-      { type:'attr', time:'10:15–11:45', id:'botanico', move:'🚶 4 min a pé do apê', todo:'Caminhar pelos jardins, estufas históricas de ferro e esculturas antes do check-in.' },
-      { type:'pause', time:'12:00–13:50', move:'🚶 4 min a pé de volta', title:'🏠 Check-in em Gurruchaga 2440 + Banho & Descanso', todo:'Entrar no apartamento, desfazer malas, tomar banho e descansar do voo.' },
-      { type:'attr', time:'14:00–15:20', id:'evita', move:'🚶 10 min a pé por Palermo', todo:'Ver os salões com vestidos originais, joias, vídeos e a história de Eva Perón.' },
-      { type:'attr', time:'15:30–16:35', id:'rosedal', move:'🚶 8 min a pé atravessando os Bosques', todo:'Dar a volta no lago e ponte branca do Rosedal já caminhando rumo ao Planetário.' },
-      { type:'attr', time:'17:00–17:50', id:'planetario', move:'🚶 5 min a pé do Rosedal (chegar 16h40!)', todo:'✅ INGRESSO COMPRADO (ARS 24.000)! Assistir à sessão do domo das 17h00.' },
-      { type:'attr', time:'17:55–18:55', id:'japon', move:'🚶 7 min a pé (Opcional pago)', todo:'Opcional caso queiram emendar o jardim japonês logo após o Planetário (+R$ 168 casal).' },
-      { type:'meal', time:'18:05–18:55', period:'🍦 Parada Doce Obrigatória', move:'🚶 15 min a pé voltando p/ Palermo Soho', defaultId:'rapanui', options:['rapanui','vinnies'] },
-      { type:'pause', time:'19:00–20:15', move:'🚶 8 min a pé até o apê', title:'🚿 Banho rápido e descanso antes de jantar', todo:'Se arrumar com calma — os restaurantes ficam a 7–12 min caminhando.' },
-      { type:'meal', time:'20:30–22:30', period:'🌙 Jantar de Boas-Vindas (a pé)', move:'🚶 7 a 12 min a pé do apê', defaultId:'nico', options:['nico','preferido','maravilla','lodejesus'] }
+      { type:'pause', time:'08:00–10:15', move:'🚕 Uber 15–20 min do AEP até Gurruchaga 2440', title:'✈️ Pouso AEP + Guardar Malas + Café da Manhã', todo:'Guardar bagagens na recepção ou locker da Plaza Italia e tomar um café tranquilo por perto.' },
+      { type:'attr', time:'10:15–11:45', id:'botanico', move:'🚶 ~6 min a pé do apê', todo:'Caminhar pelos jardins, estufas históricas de ferro e esculturas antes do check-in.' },
+      { type:'pause', time:'12:00–13:50', move:'🚶 ~6 min a pé de volta', title:'🏠 Check-in em Gurruchaga 2440 + Banho & Descanso', todo:'Entrar no apartamento, desfazer malas, tomar banho e descansar do voo.' },
+      { type:'attr', time:'14:00–15:15', id:'evita', move:'🚶 ~13 min a pé por Palermo', todo:'Ver os salões com vestidos originais, joias, vídeos e a história de Eva Perón (levar água e boné para o parque depois!).' },
+      { type:'attr', time:'15:35–16:35', id:'rosedal', move:'🚶 ~18 min a pé atravessando os Bosques', todo:'Dar a volta no lago e ponte branca do Rosedal já caminhando rumo ao Planetário.' },
+      { type:'attr', time:'17:00–17:50', id:'planetario', move:'🚶 ~9 min a pé do Rosedal (chegar 16h40!)', todo:'✅ INGRESSO COMPRADO (ARS 24.000)! Assistir à sessão do domo das 17h00.' },
+      { type:'meal', time:'18:10–19:00', period:'🍦 Parada Doce Obrigatória (Rapanui)', move:'🚕 Uber curto (~10 min · se fosse a pé daria ~40 min / 3 km!)', defaultId:'rapanui', options:['rapanui','vinnies'] },
+      { type:'pause', time:'19:05–19:45', move:'🚶 ~8–12 min a pé do Rapanui p/ apê', title:'🛒 Passada no Mercado + Banho antes de Jantar', todo:'Passar num Carrefour Express / Coto / Jumbo perto de casa p/ comprar itens do café da manhã e água dos próximos dias.' },
+      { type:'meal', time:'20:30–22:30', period:'🌙 Jantar de Boas-Vindas (Palermo a pé)', move:'🚶 ~11 a 16 min a pé de Gurruchaga 2440', defaultId:'nico', options:['nico','dona_tota_duo','canton_duo','preferido','maravilla','lodejesus'] }
     ]
   },
   {
     id: 2, title: 'Dia 2 · Sáb 12/12', subtitle: 'Tigre + Parque de la Costa', color: '#0284c7',
-    metro: 'Subte Linha D (Plaza Italia → Juramento, 12m) + 🚶 8m até Belgrano C → 🚆 Trem Mitre até Tigre.',
+    metro: '🚶 ~7m até Plaza Italia → Linha D até Juramento (12m) + 🚶 ~12m até Belgrano C → 🚆 Trem Mitre até Tigre.',
     alert: 'Sábado é 100% garantido aberto. Levem boné, protetor solar e garrafa de água para o parque!',
     slots: [
-      { type:'pause', time:'09:15–10:45', move:'🚇 Linha D Plaza Italia → Juramento + 🚆 Trem Mitre (Belgrano C → Tigre)', title:'🚆 Deslocamento para Tigre', todo:'Subir até Belgrano C economiza ~40 min vs. ir até Retiro. Trem deixa a 10 min da entrada.' },
+      { type:'pause', time:'09:15–10:45', move:'🚇 Linha D Plaza Italia → Juramento + 🚆 Trem Mitre (Belgrano C → Tigre)', title:'🚆 Deslocamento para Tigre', todo:'Subir até Belgrano C economiza ~40 min vs. ir até Retiro. Trem deixa a ~10 min da entrada.' },
       { type:'attr', time:'11:00–16:30', id:'tigre', move:'🚶 10 min da estação Tigre', todo:'Aproveitar montanhas-russas (Boomerang, El Desafío), jogos e shows desde a abertura.' },
       { type:'meal', time:'13:15–14:00', period:'🌭 Almoço rápido dentro do Parque', move:'📍 Dentro do Parque', defaultId:'parque_snack', options:['parque_snack'] },
       { type:'attr', time:'16:45–17:45', id:'puerto_frutos', move:'🚶 5 min a pé do parque', todo:'Caminhada leve pela feira de artesanato, doces regionais e beira do rio antes do trem.' },
-      { type:'pause', time:'18:00–19:30', move:'🚆 Trem Mitre até Belgrano C + 🚇 Linha D até Plaza Italia', title:'🏠 Volta a Palermo + Banho', todo:'Chegar no apê por volta de 19h30, tomar banho e sair a pé para jantar perto.' },
-      { type:'meal', time:'20:30–22:30', period:'🌙 Jantar de volta em Palermo', move:'🚶 12–15 min a pé do apê', defaultId:'sanabria', options:['sanabria','bellagamba','nico'] }
+      { type:'pause', time:'18:00–19:30', move:'🚆 Trem Mitre até Belgrano C + 🚇 Linha D até Plaza Italia', title:'🏠 Volta a Palermo + Banho', todo:'Chegar no apê por volta de 19h30, tomar banho e sair para jantar em Palermo.' },
+      { type:'meal', time:'20:30–22:30', period:'🌙 Jantar de volta em Palermo', move:'🚶 ~15–18 min a pé do apê', defaultId:'sanabria', options:['sanabria','bellagamba','nico','dona_tota_duo'] }
     ]
   },
   {
     id: 3, title: 'Dia 3 · Dom 13/12', subtitle: 'San Telmo (Feira de Domingo)', color: '#d97706',
-    metro: 'Linha D (Plaza Italia → Catedral) → Calle Defensa; volta pela Linha C (San Juan → 9 de Julio → D).',
-    alert: 'Feria de San Telmo só acontece aos domingos (10h–17h). El Nacional fecha domingo.',
+    metro: 'Linha D (Plaza Italia → Catedral) → Feira pela Defensa; volta pela Linha C (San Juan → 9 de Julio → D).',
+    alert: 'Feria de San Telmo só acontece aos domingos (10h–17h). Escolham OU Mercado de San Telmo OU La Brigada no almoço. El Nacional fecha domingo.',
     slots: [
-      { type:'attr', time:'10:00–12:00', id:'feria_st', move:'🚇 Linha D Plaza Italia → Catedral + 🚶 8 min até Defensa', todo:'Percorrer as barraquinhas de antiguidades da Calle Defensa até a Plaza Dorrego.' },
-      { type:'meal', time:'11:15–12:00', period:'🥟 Petisco no Mercado de San Telmo', move:'📍 Calle Defensa c/ Carlos Calvo', defaultId:'mercado_st', options:['mercado_st'] },
-      { type:'meal', time:'12:30–14:15', period:'🥩 Almoço Clássico em San Telmo', move:'🚶 4 min a pé da Plaza Dorrego', defaultId:'brigada', options:['brigada','mercado_st'] },
-      { type:'attr', time:'14:30–15:45', id:'macba', move:'🚶 5 min a pé da La Brigada', todo:'Explorar o Museu de Arte Contemporânea na Av. San Juan 328.' },
+      { type:'attr', time:'10:00–12:15', id:'feria_st', move:'🚇 Linha D → Catedral + ~20 min olhando a feira pela Calle Defensa', todo:'A feira já começa perto da Plaza de Mayo; ir curtindo as barraquinhas de antiguidades até a Plaza Dorrego.' },
+      { type:'meal', time:'12:30–14:15', period:'🥩 Almoço em San Telmo (Brigada OU Mercado)', move:'🚶 ~3 min a pé da Plaza Dorrego', defaultId:'brigada', options:['brigada','mercado_st'] },
+      { type:'attr', time:'14:30–15:45', id:'macba', move:'🚶 ~8 min a pé da La Brigada', todo:'Explorar o Museu de Arte Contemporânea na Av. San Juan 328.' },
       { type:'attr', time:'15:45–17:00', id:'mamba', move:'🚶 10 metros (porta ao lado! Opcional)', todo:'Emendar no Museo Moderno (Av. San Juan 350) se quiserem dobradinha de arte (+R$ 112 casal).' },
       { type:'attr', time:'15:45–17:00', id:'zanjon', move:'🚶 7 min a pé (Opcional histórico)', todo:'Alternativa paga para visitar os túneis subterrâneos de San Telmo (+R$ 240 casal).' },
-      { type:'attr', time:'16:00–17:15', id:'mhn', move:'🚶 8 min a pé descendo até o Parque Lezama', todo:'Ver a história argentina e o sabre de San Martín no casarão do Parque Lezama (grátis).' },
-      { type:'meal', time:'19:30–21:00', period:'🌙 Lanche leve de volta em Palermo', move:'🚇 Linha C San Juan → 9 de Julio → D Plaza Italia', defaultId:'lasrojas', options:['lasrojas','bellagamba','kentucky'] }
+      { type:'attr', time:'16:00–17:15', id:'mhn', move:'🚶 ~7 min a pé descendo até o Parque Lezama', todo:'Ver a história argentina e o sabre de San Martín no casarão do Parque Lezama (grátis).' },
+      { type:'meal', time:'19:30–21:00', period:'🌙 Lanche leve de volta em Palermo', move:'🚇 Linha C San Juan → 9 de Julio → D Plaza Italia / Min. Carranza', defaultId:'lasrojas', options:['lasrojas','bellagamba','kentucky'] }
     ]
   },
   {
     id: 4, title: 'Dia 4 · Seg 14/12', subtitle: 'Recoleta + Retiro + MALBA', color: '#16a34a',
-    metro: 'Linha D → Callao; depois 🚶 7m → Aguas; 🚶 15m → Recoleta; 🚶 15m → Biblioteca → 15m Floralis → 12m MALBA!',
-    alert: 'Segunda NÃO tem desconto geral em museus, mas El Ateneo, Palacio de Aguas, Fernández Blanco, Biblioteca e MALBA ABREM! Floralis é só parada rápida de 15 min no trajeto.',
+    metro: 'Linha D → Callao; 🚶 9m → Aguas (já comprado!); 🚶 ~24m/Uber → Cemitério; Almoço Recoleta → 🚶 10m Biblioteca → 8m Floralis → 17m MALBA!',
+    alert: 'Palacio de Aguas JÁ COMPRADO (mantido na manhã!). El Cuartito fecha segunda — almoço movido para a Recoleta! La Cabrera saiu daqui p/ Dia 5 (MALBA→apê dá ~32 min).',
     slots: [
-      { type:'attr', time:'09:00–09:45', id:'ateneo', move:'🚇 Linha D Plaza Italia → Callao (10m) + 3 quadras a pé', todo:'Entrar na abertura antes da lotação, subir ao palco/café para foto dos camarotes e folhear a livraria.' },
-      { type:'attr', time:'09:55–10:55', id:'aguas', move:'🚶 7 min a pé pela Av. Callao/Riobamba', todo:'ABRE SEGUNDA! Visitar o palácio revestido com 300 mil azulejos europeus e o curioso Museu da Água.' },
-      { type:'attr', time:'11:15–12:30', id:'cemiterio', move:'🚶 15 min a pé pelas ruas da Recoleta', todo:'Roteiro pelos mausoléus históricos (Eva Perón, Sarmiento) e entrada na Basílica del Pilar ao lado.' },
-      { type:'attr', time:'11:15–12:30', id:'fernandez', move:'🚶 15 min rumo ao Retiro (Opcional)', todo:'Alternativa/extra aberta na segunda: palácio colonial espanhol com jardim de laranjeiras (+R$ 70 casal).' },
-      { type:'meal', time:'12:45–14:15', period:'🍕 Almoço (Centro / Recoleta)', move:'🚶 10–12 min a pé', defaultId:'cuartito', options:['cuartito','vinnies','lodejesus','quotidiano'] },
-      { type:'attr', time:'14:30–15:15', id:'biblioteca', move:'🚌/🚶 15 min até Agüero 2502', todo:'Conhecer a arquitetura brutalista suspensa, o hall e as exposições temporárias gratuitas.' },
-      { type:'attr', time:'15:20–15:35', id:'floralis', move:'🚶 3 min atravessando a praça da Biblioteca', todo:'Parada RÁPIDA (15 min): olhar a escultura metálica de perto, tirar a foto e seguir direto pro MALBA!' },
-      { type:'attr', time:'15:50–17:45', id:'malba', move:'🚶 12 min a pé pela Av. Figueroa Alcorta', todo:'ABRE SEGUNDA! Ver o Abaporu de Tarsila do Amaral, Frida Kahlo, Rivera e a loja de design.' },
-      { type:'pause', time:'17:45–18:20', move:'🚶 20 min a pé voltando por Palermo Chico', title:'🏠 Volta a pé para Palermo + Banho', todo:'Se forem pegar Happy Hour 40% na La Cabrera (18h30), confirmar nome às 12h antes!' },
-      { type:'meal', time:'18:30–20:30', period:'🌙 Jantar em Palermo (Happy Hour / Bistrô)', move:'🚶 14–16 min a pé do apê', defaultId:'cabrera', options:['cabrera','cuatro','bilbao','maravilla'] }
+      { type:'attr', time:'09:00–09:45', id:'ateneo', move:'🚇 Linha D Plaza Italia → Callao + 3 quadras a pé', todo:'Entrar na abertura antes da lotação, subir ao palco/café para foto dos camarotes e folhear a livraria.' },
+      { type:'attr', time:'09:55–10:55', id:'aguas', move:'🚶 ~9 min a pé pela Av. Callao/Riobamba', todo:'✅ INGRESSO COMPRADO (ARS 12.850)! Visitar o palácio com 300 mil azulejos europeus e o Museu da Água.' },
+      { type:'attr', time:'11:20–12:35', id:'cemiterio', move:'🚶 ~24 min a pé (ou ônibus/Uber curto de Aguas)', todo:'Roteiro pelos mausoléus históricos (Eva Perón, Sarmiento) e entrada na Basílica del Pilar ao lado.' },
+      { type:'attr', time:'11:20–12:35', id:'fernandez', move:'🚶 ~15 min rumo ao Retiro (Opcional)', todo:'Alternativa/extra aberta na segunda: palácio colonial espanhol com jardim de laranjeiras (+R$ 70 casal).' },
+      { type:'meal', time:'12:45–14:15', period:'🍝 Almoço na Recoleta (perto da Biblioteca)', move:'🚶 ~3–5 min do Cemitério / 10 min da Biblioteca', defaultId:'quotidiano', options:['quotidiano','muye_duo','santos','lodejesus'] },
+      { type:'attr', time:'14:30–15:15', id:'biblioteca', move:'🚶 ~10–12 min da Recoleta até Agüero 2502', todo:'Conhecer a arquitetura brutalista suspensa, o hall e as exposições temporárias gratuitas.' },
+      { type:'attr', time:'15:25–15:40', id:'floralis', move:'🚶 ~8 min atravessando a praça da Biblioteca', todo:'Parada RÁPIDA (15 min): ver a escultura metálica de perto, tirar foto e seguir direto pro MALBA!' },
+      { type:'attr', time:'16:00–17:50', id:'malba', move:'🚶 ~17 min a pé pela Av. Figueroa Alcorta', todo:'ABRE SEGUNDA! Ver o Abaporu de Tarsila do Amaral, Frida Kahlo, Rivera e a loja de design.' },
+      { type:'pause', time:'17:50–19:30', move:'🚌/Uber ou 🚶 ~32 min a pé de volta p/ Palermo', title:'🏠 Volta tranquila ao Apê + Banho', todo:'Sem pressa de Happy Hour às 18h30 hoje!' },
+      { type:'meal', time:'20:00–22:00', period:'🌙 Jantar tranquilo em Palermo', move:'🚶 ~12–16 min a pé do apê', defaultId:'cuatro', options:['cuatro','nico','bellagamba','dona_tota_duo','preferido'] }
     ]
   },
   {
-    id: 5, title: 'Dia 5 · Ter 15/12', subtitle: 'Grandes Museus + Corrientes + Tango', color: '#9333ea',
-    metro: 'Linha D → Pueyrredón → Linha H → Fac. Derecho (MNBA) | Noite: Linha D → 9 de Julio / Tribunales.',
-    alert: 'MNBA e Arte Decorativo abrem terça e são GRÁTIS. Pausa às 17h no apê para banho antes da Av. Corrientes + Tango Solo Show.',
+    id: 5, title: 'Dia 5 · Ter 15/12', subtitle: 'Museus + La Cabrera + Balada Kika', color: '#9333ea',
+    metro: 'Linha D → Pueyrredón → Linha H → Fac. Derecho (MNBA). Noite: La Cabrera + Kika Club (Palermo a pé/Uber curto).',
+    alert: 'Tango removido conforme pedido — substituído pela Balada Kika (Terça Fiesta Hype, enche após 01h30)! La Cabrera HH veio p/ hoje às 18h30 (checar WhatsApp ou anotar às 12h).',
     slots: [
       { type:'attr', time:'10:30–12:30', id:'mnba', move:'🚇 Linha D → Pueyrredón → Linha H → Facultad de Derecho', todo:'Percorrer com calma as salas de Monet, Van Gogh, Goya, Rodin, Picasso e arte argentina (grátis!).' },
-      { type:'meal', time:'12:45–14:10', period:'🍽️ Almoço (Recoleta / Palermo)', move:'🚶 5–15 min a pé (ou Il Quotidiano ali ao lado)', defaultId:'bellagamba', options:['bellagamba','quotidiano','santos'] },
-      { type:'attr', time:'14:20–15:35', id:'mnad', move:'🚶 7 min a pé pela Av. del Libertador', todo:'Entrar no Palácio Errázuriz Alvear e visitar os salões aristocráticos franceses intactos (grátis!).' },
-      { type:'attr', time:'15:45–16:50', id:'xul', move:'🚶 15 min a pé (ou 🚇 até Agüero)', todo:'Explorar a casa-museu mística com pinturas, jogos, línguas inventadas e pianos de Xul Solar.' },
-      { type:'attr', time:'15:45–16:50', id:'ccr', move:'🚶 5 min do MNBA (Opcional jovem)', todo:'Alternativa aberta na terça: exposições contemporâneas e pátios coloridos do CCR (+R$ 42 casal).' },
-      { type:'pause', time:'17:10–19:00', move:'🚇 Linha D até Plaza Italia + 🚶 3 min', title:'🏠 Pausa no Apê + Troca de Roupa para a Noite', todo:'Descansar os pés e se arrumar para a noite cultural no Centro.' },
-      { type:'attr', time:'19:30–20:15', id:'obelisco', move:'🚇 Linha D Plaza Italia → 9 de Julio (15 min)', todo:'Fotos no Obelisco iluminado e caminhada pelas livrarias clássicas da Av. Corrientes.' },
-      { type:'meal', time:'20:15–20:45', period:'🍕 1ª Parada: Pizza no Balcão da Güerrín', move:'📍 Av. Corrientes 1368', defaultId:'guerrin', options:['guerrin','capochetta'] },
-      { type:'meal', time:'20:45–21:15', period:'🥪 2ª Parada: Sanduíche na Cestinha (opcional)', move:'🚶 1 quadra (Av. Corrientes 1282)', defaultId:'capochetta', options:['capochetta','guerrin','rapanui'] },
-      { type:'meal', time:'21:30–23:00', period:'💃 Tango Solo Show (sem jantar)', move:'🚶/🚇 10 min até Madero / Av. de Mayo / Florida', defaultId:'madero_tango', options:['madero_tango','tortoni_tango','piazzolla'] }
+      { type:'meal', time:'12:45–14:10', period:'🍽️ Almoço (Recoleta / Palermo)', move:'🚶 ~5–15 min a pé', defaultId:'bellagamba', options:['bellagamba','quotidiano','santos','muye_duo'] },
+      { type:'attr', time:'14:25–15:40', id:'mnad', move:'🚶 ~12 min a pé pela Av. del Libertador', todo:'Entrar no Palácio Errázuriz Alvear e visitar os salões aristocráticos franceses intactos (grátis!).' },
+      { type:'attr', time:'16:00–17:00', id:'xul', move:'🚶 ~21 min a pé (ou ônibus/Linha D até Agüero)', todo:'Explorar a casa-museu mística com pinturas, jogos, línguas inventadas e pianos de Xul Solar.' },
+      { type:'attr', time:'15:45–16:50', id:'ccr', move:'🚶 ~5 min do MNBA (Opcional jovem)', todo:'Alternativa aberta na terça: exposições contemporâneas e pátios coloridos do CCR (+R$ 42 casal).' },
+      { type:'pause', time:'17:15–18:15', move:'🚇 Linha D Agüero → Plaza Italia + 🚶 ~6 min', title:'🏠 Pausa no Apê + Banho antes do Happy Hour', todo:'Descansar os pés e sair às 18h15 para a La Cabrera (ou escolher jantar em outro horário).' },
+      { type:'meal', time:'18:30–20:15', period:'🥩 Jantar HH 40% OFF: La Cabrera', move:'🚶 ~10–13 min a pé do apê', defaultId:'cabrera', options:['cabrera','canton_duo','dona_tota_duo','nico','maravilla'] },
+      { type:'attr', time:'20:45–22:15', id:'obelisco', move:'🚇 Linha D Plaza Italia → 9 de Julio (Opcional antes da festa)', todo:'Opcional caso queiram dar um pulo no Obelisco iluminado e livrarias da Corrientes à noite (ou descansar no apê até a balada!).' },
+      { type:'meal', time:'21:30–22:15', period:'🍕 Belisco na Corrientes (só se não jantarem antes!)', move:'🚶 ~7 min do Obelisco (Av. Corrientes 1368/1282)', defaultId:'sem_lanche', options:['sem_lanche','guerrin','capochetta'] },
+      { type:'meal', time:'23:45–03:30', period:'🎉 Balada em Palermo: Kika Club (Terça)', move:'🚶 ~15–18 min a pé ou Uber 5 min (enche ~01h30–02h!)', defaultId:'kika', options:['kika','baires_ciclo','sem_balada'] }
     ]
   },
   {
     id: 6, title: 'Dia 6 · Qua 16/12', subtitle: 'Centro Histórico + Puerto Madero', color: '#0891b2',
-    metro: 'Linha D → Catedral (Galerías Pacífico / Plaza de Mayo) → Linha E → Correo Central (CCK/Madero).',
-    alert: 'Sem Teatro Colón, a manhã fica super tranquila! Quarta abre Casa Rosada e CCK juntos (e MALBA 50% off / MAMBA grátis caso queiram ajustar).',
+    metro: 'Linha D → Catedral (Plaza de Mayo / El Nacional a 7m) → Linha E → Correo Central (CCK/Madero).',
+    alert: 'El Nacional (7m da Plaza de Mayo) entra no lugar de Santos Manjares! Pôr do sol em dez. é às ~20h02 e a Reserva Ecológica fecha às 19h.',
     slots: [
-      { type:'attr', time:'10:30–11:15', id:'colon', move:'🚇 Linha D → Tribunales (Opcional desmarcado)', todo:'Desmarcado por escolha de vocês (pode ver apenas o prédio por fora na praça).' },
+      { type:'attr', time:'10:30–11:15', id:'colon', move:'🚇 Linha D → Tribunales (Opcional desmarcado)', todo:'Desmarcado por escolha de vocês (pode ver apenas o prédio por fora na passagem).' },
       { type:'attr', time:'10:30–12:45', id:'rosada', move:'🚇 Linha D Plaza Italia → Catedral (18 min)', todo:'Passear pela cúpula das Galerías Pacífico, Plaza de Mayo, Catedral, Cabildo e Museu Casa Rosada.' },
-      { type:'meal', time:'13:00–14:25', period:'🥩 Almoço no Centro', move:'🚶 8–10 min a pé no Centro', defaultId:'santos', options:['santos','nacional','campaso'] },
-      { type:'meal', time:'14:35–15:30', period:'☕ Lanche Histórico (Paulín ou Tortoni)', move:'🚶 5–8 min a pé', defaultId:'paulin', options:['paulin','guerrin'] },
-      { type:'attr', time:'16:00–18:45', id:'cck', move:'🚇/🚶 até Sarmiento 151 (Correo Central)', todo:'Subir ao mirante da cúpula do Palacio Libertad (CCK) às 16h e cruzar a Puente de la Mujer ao entardecer até a Reserva Ecológica.' },
+      { type:'meal', time:'13:00–14:25', period:'🥩 Almoço Econômico no Centro (El Nacional)', move:'🚶 ~7 min a pé da Plaza de Mayo (Bolívar 220)', defaultId:'nacional', options:['nacional','campaso','santos'] },
+      { type:'meal', time:'14:35–15:25', period:'☕ Café Histórico no Tortoni (ou Paulín)', move:'🚶 ~7 min a pé do El Nacional', defaultId:'tortoni_cafe', options:['tortoni_cafe','paulin','sem_lanche'] },
+      { type:'attr', time:'15:45–18:30', id:'cck', move:'🚇/🚶 até Sarmiento 151 (Correo Central)', todo:'Cúpula/exposições do Palacio Libertad (CCK) + Puente de la Mujer. Atenção: se quiserem ver o pôr do sol em Madero (~20h02), fiquem até lá e jantem por lá!' },
       { type:'attr', time:'16:00–17:30', id:'barolo', move:'🚶 8 min até Av. de Mayo 1370 (Opcional pago)', todo:'Alternativa ao CCK caso queiram o tour pago no farol do Palacio Barolo (+R$ 500 casal).' },
-      { type:'meal', time:'20:15–22:00', period:'🌙 Jantar de volta em Palermo', move:'🚇 Linha E Correo Central → Catedral → D Plaza Italia', defaultId:'cuatro', options:['cuatro','maravilla','nico','bilbao'] }
+      { type:'meal', time:'20:15–22:00', period:'🌙 Jantar de volta em Palermo (ou Puerto Madero)', move:'🚇 Linha E Correo Central → Catedral → D Plaza Italia', defaultId:'cuatro', options:['cuatro','maravilla','nico','bilbao','cabrera'] }
     ]
   },
   {
     id: 7, title: 'Dia 7 · Qui 17/12', subtitle: 'Colonia del Sacramento', color: '#7c3aed',
     metro: 'Buquebus: Linha D → Catedral → Linha E → Catalinas. (Se for Colonia Express na Dársena Sur, ir de Uber).',
-    alert: 'Passeio e almoço já pagos no pacote! Não esqueçam Passaporte ou RG original (< 10 anos).',
+    alert: 'Chegar ~1h antes ao porto (imigração!). Passeio e almoço já pagos. Levar Passaporte ou RG (< 10 anos) + cartão/dinheiro p/ extras no Uruguai (país caro).',
     slots: [
-      { type:'attr', time:'07:30–18:30', id:'colonia', move:'⛴️ Embarque em Puerto Madero / Dársena', todo:'Travessia pelo Río de la Plata, caminhada no centro histórico de pedra, farol e almoço já pago!' },
+      { type:'attr', time:'07:30–18:30', id:'colonia', move:'⛴️ Embarque em Puerto Madero (chegar 1h antes!)', todo:'Imigração + travessia pelo Río de la Plata, centro histórico de pedra, farol e almoço já pago!' },
       { type:'meal', time:'19:30–21:00', period:'🌙 Noite tranquila pós-barco em Palermo', move:'📍 Perto do apartamento', defaultId:'kentucky', options:['kentucky','vinnies','lasrojas','rapanui'] }
     ]
   },
@@ -525,15 +531,15 @@ const DAY_PLANS = [
     ]
   },
   {
-    id: 9, title: 'Dia 9 · Sáb 19/12', subtitle: 'La Boca + Compras + Volta AEP', color: '#ea580c',
-    metro: 'Ônibus 152 direto da Plaza Italia até La Boca! Volta de 152 ou Uber (~16h). Uber p/ AEP às 21h.',
-    alert: 'Ficar só no corredor turístico em La Boca. Comprar vinhos/alfajores às 16h30 em Palermo (vinhos SÓ na mala despachada!). Check-out 19h; voo 00h.',
+    id: 9, title: 'Dia 9 · Sáb 19/12', subtitle: 'La Boca + Compras + Volta AEP 00h30', color: '#ea580c',
+    metro: 'Ônibus 152 direto da Plaza Italia até La Boca! Caminito → Usina de 152/Uber (NÃO ir a pé!). Uber p/ AEP às 21h30.',
+    alert: 'Voo dia 20 às 00h30 → Uber às 21h30! Confirmar se o prédio guarda malas após check-out das 19h. Vinhos SÓ na mala despachada!',
     slots: [
-      { type:'attr', time:'09:45–13:00', id:'caminito', move:'🚌 Ônibus 152 direto da Plaza Italia (Av. Santa Fe)', todo:'Fotos coloridas no Caminito, fachada da Bombonera, Fundación Proa e Museo Quinquela Martín.' },
-      { type:'meal', time:'13:10–14:15', period:'🍽️ Almoço antes da Usina / compras', move:'📍 La Boca / Centro no caminho', defaultId:'campaso', options:['campaso','nacional','la_boca_snack','sanabria'] },
-      { type:'attr', time:'14:25–15:40', id:'usina', move:'🚶/🚌 5 min na Av. Pedro de Mendoza', todo:'Conhecer o prédio histórico de tijolos florentinos e exposições da Usina del Arte (só abre sáb/dom!).' },
-      { type:'pause', time:'16:15–19:00', move:'🚌 152 ou Uber de volta para Palermo', title:'🛍️ Compras (R$ 300) + Rapanui + Malas & Check-out 19h', todo:'Supermercado (Jumbo/Carrefour/Coto): 3 Malbec + alfajores Havanna/Cachafaz, embalar na mala despachada e fechar malas às 19h.' },
-      { type:'meal', time:'19:15–20:45', period:'🍦 Jantar rápido / Rapanui antes do AEP', move:'📍 Perto do apê (se o prédio guardar malas) ou no AEP', defaultId:'rapanui', options:['rapanui','kentucky','nico'] }
+      { type:'attr', time:'09:45–13:00', id:'caminito', move:'🚌 Ônibus 152 direto da Plaza Italia (Av. Santa Fe)', todo:'Fotos coloridas no Caminito, fachada da Bombonera, Fundación Proa e Museo Quinquela Martín (só no corredor turístico!).' },
+      { type:'meal', time:'13:10–14:15', period:'🍽️ Almoço antes da Usina / Centro', move:'📍 La Boca / Centro no caminho', defaultId:'campaso', options:['campaso','nacional','la_boca_snack'] },
+      { type:'attr', time:'14:30–15:45', id:'usina', move:'🚌 Ônibus 152 ou Uber curto (~22 min se fosse a pé — NÃO ir andando!)', todo:'Conhecer o prédio histórico de tijolos florentinos e exposições da Usina del Arte (só abre sáb/dom!).' },
+      { type:'pause', time:'16:15–19:00', move:'🚌 152 ou Uber de volta para Palermo', title:'🛍️ Compras (R$ 300) + Rapanui + Check-out 19h', todo:'Supermercado (Jumbo/Carrefour/Coto): 3 Malbec + alfajores Havanna/Cachafaz, embalar na mala despachada, check-out 19h e deixar malas guardadas até 21h30.' },
+      { type:'meal', time:'19:15–21:15', period:'🍦 Jantar rápido / Rapanui antes do AEP (Uber 21h30)', move:'📍 Perto do apê antes de pegar Uber p/ AEP às 21h30 (voo 00h30)', defaultId:'rapanui', options:['rapanui','kentucky','nico'] }
     ]
   }
 ];
@@ -574,7 +580,7 @@ initDefaultMeals();
 // Persist user tweaks safely
 (function loadSaved() {
   try {
-    const raw = JSON.parse(localStorage.getItem('ba_planner_v4') || 'null');
+    const raw = JSON.parse(localStorage.getItem('ba_planner_v5') || 'null');
     if (raw) {
       if (raw.attrEnabled) state.attrEnabled = new Set(raw.attrEnabled);
       if (raw.mealChoices) state.mealChoices = { ...state.mealChoices, ...raw.mealChoices };
@@ -585,7 +591,7 @@ initDefaultMeals();
 
 function saveState() {
   try {
-    localStorage.setItem('ba_planner_v4', JSON.stringify({
+    localStorage.setItem('ba_planner_v5', JSON.stringify({
       attrEnabled: [...state.attrEnabled],
       mealChoices: state.mealChoices,
       checks: state.checks
@@ -622,14 +628,11 @@ function calcTotals() {
       } else if (slot.type === 'meal') {
         const chosenId = state.mealChoices[`d${day.id}_s${idx}`] || slot.defaultId;
         const c = PLACES[chosenId]?.costBrl || 0;
-        dMin += (PLACES[chosenId]?.cat === 'snack' ? 45 : 90);
-        if (['madero_tango','tortoni_tango','piazzolla'].includes(chosenId)) {
-          dAttr += c;
-          attrTotal += c;
-        } else {
-          dFood += c;
-          foodTotal += c;
+        if (!['sem_lanche','sem_balada'].includes(chosenId)) {
+          dMin += (PLACES[chosenId]?.cat === 'snack' ? 45 : 90);
         }
+        dFood += c;
+        foodTotal += c;
       }
     });
     perDay[day.id] = { attr: dAttr, food: dFood, total: dAttr + dFood, mins: dMin };
@@ -855,11 +858,11 @@ function renderDayWorkbench() {
     <h3 class="text-sm font-bold text-[var(--foreground)]">📊 Resumo de Decisões — ${d.title}</h3>
     <div class="grid grid-cols-2 gap-2 text-xs">
       <div class="p-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)]">
-        <div class="text-[var(--muted-foreground)]">Atrações/Tango</div>
+        <div class="text-[var(--muted-foreground)]">Atrações &amp; Parque</div>
         <div class="text-sm font-bold">R$ ${perDay[d.id].attr}</div>
       </div>
       <div class="p-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)]">
-        <div class="text-[var(--muted-foreground)]">Comida + Café (~)</div>
+        <div class="text-[var(--muted-foreground)]">Comida, Bar &amp; Balada</div>
         <div class="text-sm font-bold">R$ ${perDay[d.id].food}</div>
       </div>
     </div>
@@ -926,7 +929,7 @@ function getActivePlacesForDay(dayId) {
       ids.push(state.mealChoices[`d${dayId}_s${idx}`] || slot.defaultId);
     }
   });
-  return [...new Set(ids)].map(id => PLACES[id]).filter(Boolean);
+  return [...new Set(ids)].filter(id => !['sem_balada','sem_lanche'].includes(id)).map(id => PLACES[id]).filter(Boolean);
 }
 
 const CAT_META = {
@@ -934,7 +937,7 @@ const CAT_META = {
   attr:  { label: 'Museus & Atrações', color: '#3b82f6' },
   rest:  { label: 'Restaurantes', color: '#f59e0b' },
   snack: { label: 'Lanches', color: '#10b981' },
-  night: { label: 'The Hole & Tango', color: '#a855f7' }
+  night: { label: 'The Hole & Baladas', color: '#a855f7' }
 };
 
 function renderMiniMap() {
@@ -1041,7 +1044,7 @@ function renderFullMap() {
       return `<button onclick="toggleMapCat('${k}')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-semibold ${on ? 'bg-[var(--accent)] border-[var(--foreground)]' : 'opacity-50 border-[var(--border)]'}"><span class="w-2.5 h-2.5 rounded-full" style="background:${m.color}"></span>${m.label}</button>`;
     }).join('');
 
-  const allPlaces = Object.values(PLACES);
+  const allPlaces = Object.values(PLACES).filter(p => !['sem_balada','sem_lanche'].includes(p.id));
   const activeDayIds = state.mapDayFilter > 0 ? new Set(getActivePlacesForDay(state.mapDayFilter).map(p => p.id)) : null;
 
   let routeHtml = '';
@@ -1123,8 +1126,8 @@ function getPlaceAssignmentMap() {
 
 function renderCuration() {
   const filters = [
-    { k:'all', l:'Todos (24)' }, { k:'rest', l:'Restaurantes (13+HH)' },
-    { k:'snack', l:'Lanches & Doces' }, { k:'night', l:'The Hole & Tango' },
+    { k:'all', l:'Todos' }, { k:'rest', l:'Restaurantes & Duo Gourmet' },
+    { k:'snack', l:'Lanches & Doces' }, { k:'night', l:'The Hole & Baladas' },
     { k:'hh', l:'🏷️ Só Happy Hour / Desconto' }
   ];
   document.getElementById('cur-filter-bar').innerHTML = filters.map(f => `
@@ -1135,8 +1138,9 @@ function renderCuration() {
   const assigned = getPlaceAssignmentMap();
   const list = Object.values(PLACES).filter(p => {
     if (!['rest','snack','night'].includes(p.cat)) return false;
+    if (['sem_balada','sem_lanche'].includes(p.id)) return false;
     if (state.curFilter === 'all') return true;
-    if (state.curFilter === 'hh') return ['cabrera','lodejesus','bilbao','quotidiano','santos'].includes(p.id);
+    if (state.curFilter === 'hh') return ['cabrera','lodejesus','bilbao','quotidiano','santos','muye_duo','dona_tota_duo','canton_duo'].includes(p.id);
     return p.cat === state.curFilter;
   });
 
@@ -1166,41 +1170,44 @@ function renderCuration() {
 // ACTIONS TAB + DYNAMIC WANDERLOG PROMPT
 function renderActionsTab() {
   const { attrTotal, foodTotal, grandTotal } = calcTotals();
+  const realisticTotal = grandTotal + 500;
   document.getElementById('budget-breakdown-table').innerHTML = `
-    <div class="flex justify-between py-1.5 border-b border-[var(--border)]"><span>🚇 Transporte (Metrô + AEP + Tigre + 152)</span><strong>R$ 400</strong></div>
+    <div class="flex justify-between py-1.5 border-b border-[var(--border)]"><span>🚇 Transporte Base (Metrô + AEP + Tigre + 152)</span><strong>R$ 400</strong></div>
     <div class="flex justify-between py-1.5 border-b border-[var(--border)]"><span>🎁 Presentes (Vinhos + Alfajores)</span><strong>R$ 300</strong></div>
-    <div class="flex justify-between py-1.5 border-b border-[var(--border)]"><span>🏛️ Atrações, Parque &amp; Tango</span><strong>R$ ${attrTotal.toLocaleString('pt-BR')}</strong></div>
-    <div class="flex justify-between py-1.5 border-b border-[var(--border)]"><span>🥩 Alimentação + The Hole Bar</span><strong>R$ ${foodTotal.toLocaleString('pt-BR')}</strong></div>
-    <div class="flex justify-between py-2 rounded-lg px-2 bg-[var(--accent)] font-bold text-sm"><span>TOTAL PLANEJADO</span><span>R$ ${grandTotal.toLocaleString('pt-BR')} / R$ 7.000</span></div>
+    <div class="flex justify-between py-1.5 border-b border-[var(--border)]"><span>🏛️ Atrações &amp; Parque</span><strong>R$ ${attrTotal.toLocaleString('pt-BR')}</strong></div>
+    <div class="flex justify-between py-1.5 border-b border-[var(--border)]"><span>🥩 Alimentação, The Hole &amp; Balada</span><strong>R$ ${foodTotal.toLocaleString('pt-BR')}</strong></div>
+    <div class="flex justify-between py-2 rounded-lg px-2 bg-[var(--accent)] font-bold text-sm"><span>SUBTOTAL DO ROTEIRO</span><span>R$ ${grandTotal.toLocaleString('pt-BR')} / R$ 7.000</span></div>
+    <div class="flex justify-between py-1.5 text-[var(--muted-foreground)]"><span>+ Gorjetas (~10%), Cubierto &amp; Ubers curtos (~R$ 500)</span><strong class="text-[var(--foreground)]">~R$ ${realisticTotal.toLocaleString('pt-BR')}</strong></div>
   `;
 
   const groups = [
     {
-      title: '💳 1. Comprar / Pagar Antecipado (Brasil)',
+      title: '💳 1. Comprar / Contratar Antecipado (Brasil)',
       items: [
         { id:'b1', text:'✅ JÁ COMPRADO: Parque de la Costa — Sáb 12/12 (ARS 96.000 / R$ 340 casal)', req: state.attrEnabled.has('tigre') },
         { id:'b4', text:'✅ JÁ COMPRADO: Planetário Galileo Galilei — Sex 11/12 às 17h00 (ARS 24.000 / R$ 84)', req: state.attrEnabled.has('planetario') },
         { id:'b6', text:'✅ JÁ COMPRADO: Palacio de Aguas Corrientes — Seg 14/12 (ARS 12.850 / R$ 47 casal)', req: state.attrEnabled.has('aguas') },
-        { id:'b2', text:'Teatro Colón — Visita Guiada em português/espanhol em teatrocolon.org.ar (Qua 16/12)', req: state.attrEnabled.has('colon') },
-        { id:'b3', text:'Tango Solo Show sem jantar (Madero Tango / Tortoni / Piazzolla) para Terça 15/12', req: true },
+        { id:'b7', text:'Seguro Viagem / Saúde (Decreto DNU 366/2025 · saúde pública cobra estrangeiros)', req: true },
         { id:'b5', text:'Palacio Barolo Tour em palaciobarolotours.com.ar', req: state.attrEnabled.has('barolo') }
       ]
     },
     {
-      title: '📅 2. Reservar Mesa / Horário Grátis Antes',
+      title: '📅 2. Reservar Mesa / Lista VIP Grátis Antes',
       items: [
         { id:'r1', text:'🤔 A decidir: El Preferido de Palermo (se forem, reservar em elpreferido.meitre.com)', req: true },
         { id:'r2', text:'Ness em Núñez (Sexta 18/12 · nessbsas.com)', req: Object.values(state.mealChoices).includes('ness') },
-        { id:'r3', text:'The Hole Bar (Armenia 1743 · Sexta 18/12 em theholeba.com / Meitre)', req: Object.values(state.mealChoices).includes('thehole') }
+        { id:'r3', text:'The Hole Bar (Armenia 1743 · Sexta 18/12 em theholeba.com / Meitre)', req: Object.values(state.mealChoices).includes('thehole') },
+        { id:'r4', text:'Balada Kika Club (Terça 15/12): pegar lista VIP / free pass no Instagram na semana', req: Object.values(state.mealChoices).includes('kika') }
       ]
     },
     {
-      title: '🛂 3. Documentos & Coisas para Resolver Lá',
+      title: '🛂 3. Documentos, Dinheiro & Coisas para Resolver Lá',
       items: [
-        { id:'l1', text:'Passaporte ou RG original (< 10 anos) para Colonia del Sacramento (Qui 17/12)', req: true },
-        { id:'l2', text:'Cartão global (Wise/Nomad) no NFC do celular + sacar espécie (Western Union p/ 15% off Santos Manjares)', req: true },
+        { id:'l1', text:'Passaporte ou RG original (< 10 anos) + chegar 1h antes no porto p/ Colonia (Qui 17/12)', req: true },
+        { id:'l2', text:'Cartão global (Wise/Nomad) no NFC + sacar pesos em espécie p/ gorjetas (10%)', req: true },
         { id:'l3', text:'Comprar cartão SUBE ao chegar (Trem Mitre p/ Tigre e Ônibus 152 p/ La Boca)', req: true },
-        { id:'l4', text:'La Cabrera 40% OFF: ir às 12h anotar o nome presencialmente no próprio dia', req: Object.values(state.mealChoices).includes('cabrera') }
+        { id:'l4', text:'La Cabrera 40% OFF (Dia 5 Ter): anotar nome às 12h presencialmente ou checar WhatsApp +54 9 11 6875-4000', req: Object.values(state.mealChoices).includes('cabrera') },
+        { id:'l5', text:'Confirmar c/ prédio/anfitrião se guarda as malas no Sáb 19/12 das 19h às 21h30 (Uber AEP)', req: true }
       ]
     }
   ];
@@ -1221,10 +1228,10 @@ function renderActionsTab() {
   // Generate dynamic Wanderlog prompt reflecting live choices!
   const lines = [
     'Crie um roteiro em Buenos Aires para casal (2 adultos), 11 a 20 de dezembro de 2026.',
-    'Chegada: 11/12 08:00 Aeroparque (AEP). Volta: 20/12 00:00 Aeroparque (AEP).',
-    'Hospedagem: Gurruchaga 2440, Palermo (check-in 11/12 12h, check-out 19/12 19h).',
+    'Chegada: 11/12 08:00 Aeroparque (AEP). Volta: 20/12 00:30 Aeroparque (AEP — sair de Uber às 21:30).',
+    'Hospedagem: Gurruchaga 2440, Palermo Botánico (check-in 11/12 12h, check-out 19/12 19h).',
     'Transporte principal: a pé + Metrô (Subte Linha D - Plaza Italia), Trem Mitre (via Belgrano C) p/ Tigre, Ônibus 152 p/ La Boca.',
-    `Orçamento fechado casal: R$ ${grandTotal} (meta R$ 7.000: R$ 400 transporte, R$ 300 presentes, R$ ${attrTotal} atrações/tango, R$ ${foodTotal} alimentação/bar).`,
+    `Orçamento fechado casal: R$ ${grandTotal} no roteiro base + ~R$ 500 gorjetas/cubierto/Ubers pontuais (meta R$ 7.000: R$ 400 transporte base, R$ 300 presentes, R$ ${attrTotal} atrações/parque, R$ ${foodTotal} alimentação/balada/bar).`,
     'IMPORTANTE: Mantenha exatamente os dias abaixo e inclua endereços e notas de metrô/preço:'
   ];
 
@@ -1255,7 +1262,7 @@ function copyWanderlogPrompt() {
   setTimeout(() => { btn.textContent = '📋 Copiar Prompt Atualizado'; }, 2000);
 }
 
-const HOME_COORD = { lat: -34.58840, lng: -58.42370 };
+const HOME_COORD = { lat: -34.58520, lng: -58.42080 };
 
 const DUO_GOURMET = [
   {
@@ -1264,7 +1271,7 @@ const DUO_GOURMET = [
     benefitType: '2x1', benefitLabel: '2×1 Prato Principal',
     hoursNote: 'Guia indica Dom (12h30–16h / 19h–23h59) e Seg–Ter (19h–23h). Confirmar no app.',
     priceNote: 'Ref. s/ desc.: ARS 25.000–45.000/pessoa (~R$ 88–158)',
-    dayFit: 'Dia 1 (11/12), Dia 5 (15/12) ou Dia 8 (18/12) — Palermo a pé',
+    dayFit: 'Dia 1 (Sex 11/12), Dia 4 (Seg 14/12) ou Dia 5 (Ter 15/12) — Palermo a pé',
     dayOrder: 1
   },
   {
@@ -1273,7 +1280,7 @@ const DUO_GOURMET = [
     benefitType: '2x1', benefitLabel: '2×1 Prato Principal ou Café da Manhã',
     hoursNote: 'Guia indica Seg–Qua (08h–15h e 15h01–23h59). Confirmar outros dias no app.',
     priceNote: 'Ref. s/ desc.: ARS 20.000–35.000/pessoa (~R$ 70–123)',
-    dayFit: 'Qualquer dia em Palermo (almoço, café ou jantar a pé)',
+    dayFit: 'Qualquer dia em Palermo (almoço, café ou jantar a ~7 min a pé!)',
     dayOrder: 1
   },
   {
@@ -1282,7 +1289,7 @@ const DUO_GOURMET = [
     benefitType: '2x1', benefitLabel: '2×1 Prato Principal',
     hoursNote: 'Na mesma rua do apartamento! Confirmar dias/horários ativos no app.',
     priceNote: 'Consultar cardápio atualizado no app/local',
-    dayFit: 'Dia 1 (11/12) ou Dia 5 (15/12) — andando pela mesma rua do apê!',
+    dayFit: 'Dia 1 (Sex 11/12) ou Dia 4 (Seg 14/12) — descendo a rua do apê',
     dayOrder: 1
   },
   {
@@ -1291,7 +1298,7 @@ const DUO_GOURMET = [
     benefitType: '2x1', benefitLabel: '2×1 Prato Principal',
     hoursNote: 'Guia indica Seg–Dom almoço (12h–17h) e jantar (17h01–23h59). Confirmar no app.',
     priceNote: 'Ref. s/ desc.: ARS 18.000–32.000/pessoa (~R$ 63–112)',
-    dayFit: 'Dia 1 (11/12) ou Dia 5 (15/12) — ótima opção se pular o El Preferido!',
+    dayFit: 'Dia 1 (Sex 11/12) ou Dia 4 (Seg 14/12) — ótima opção se pular o El Preferido!',
     dayOrder: 1
   },
   {
@@ -1300,7 +1307,7 @@ const DUO_GOURMET = [
     benefitType: '2x1', benefitLabel: '2×1 Prato Principal',
     hoursNote: 'Confirmar dias/turnos ativos no app antes de ir.',
     priceNote: 'Consultar cardápio atualizado no app/local',
-    dayFit: 'Dia 8 (Sex 18/12) antes do The Hole ou Dia 5 (15/12)',
+    dayFit: 'Dia 4 (Seg 14/12) ou Dia 5 (Ter 15/12) — noite em Palermo Soho',
     dayOrder: 5
   },
   {
@@ -1309,8 +1316,8 @@ const DUO_GOURMET = [
     benefitType: '2x1', benefitLabel: '2×1 Prato Principal',
     hoursNote: 'Confirmar dias/horários ativos no app antes de ir.',
     priceNote: 'Consultar cardápio atualizado no app/local',
-    dayFit: 'Dia 5 (15/12) ou passeio na Plaza Serrano a pé',
-    dayOrder: 5
+    dayFit: 'Dia 4 (Seg 14/12) ou passeio na Plaza Serrano a pé',
+    dayOrder: 4
   },
   {
     name: 'Fogón Asado', barrio: 'Palermo Soho', address: 'Uriarte 1423 (e Gorriti 3780), Palermo',
@@ -1327,7 +1334,7 @@ const DUO_GOURMET = [
     benefitType: '2x1', benefitLabel: '2×1 Prato Principal',
     hoursNote: 'Habitualmente Seg–Dom (12h–16h / 16h01–23h30). Confirmar no app.',
     priceNote: 'Ref. s/ desc.: ARS 20.000–38.000/pessoa (~R$ 70–133)',
-    dayFit: 'Dia 1 (11/12) ou Dia 5 (15/12) — jantar italiano a pé',
+    dayFit: 'Dia 1 (Sex 11/12) ou Dia 4 (Seg 14/12) — jantar italiano em Palermo',
     dayOrder: 1
   },
   {
@@ -1336,7 +1343,7 @@ const DUO_GOURMET = [
     benefitType: '15off', benefitLabel: 'Até 15% OFF (Experiência)',
     hoursNote: 'Exige reserva antecipada via parceiro/app Duo Gourmet.',
     priceNote: 'Ref. app s/ desc.: ~R$ 580 (s/ vinho) a ~R$ 750 (c/ vinho)/pessoa',
-    dayFit: 'Noite especial em Palermo (a ~12 min a pé do apê)',
+    dayFit: 'Noite especial em Palermo (a ~17 min a pé do apê)',
     dayOrder: 5
   },
   {
@@ -1345,7 +1352,7 @@ const DUO_GOURMET = [
     benefitType: '2x1', benefitLabel: '2×1 Prato Principal',
     hoursNote: 'Confirmar dias/turnos ativos no app antes de ir.',
     priceNote: 'Consultar cardápio atualizado no app/local',
-    dayFit: 'Noite leve em Palermo Hollywood (caminhada de ~22 min ou Uber curto)',
+    dayFit: 'Noite leve em Palermo Hollywood (Uber curto ou ~26 min a pé)',
     dayOrder: 5
   },
   {
@@ -1363,8 +1370,8 @@ const DUO_GOURMET = [
     benefitType: '2x1', benefitLabel: '2×1 Prato Principal / Pizza',
     hoursNote: 'Selecionar exatamente esta filial no app antes de usar.',
     priceNote: 'Consultar cardápio atualizado no app/local',
-    dayFit: 'Dia 1 (11/12) região Planetário/Jardim Japonês ou Dia 4 pós-MALBA',
-    dayOrder: 1
+    dayFit: 'Dia 4 (Seg 14/12) pós-MALBA ou Dia 5 (Ter 15/12) pós-MNBA',
+    dayOrder: 4
   },
   {
     name: 'La Dolfina Polo Café', barrio: 'Palermo Chico', address: 'Av. Pres. Figueroa Alcorta 3301 (Palacio Alcorta), Palermo',
@@ -1372,7 +1379,7 @@ const DUO_GOURMET = [
     benefitType: '2x1', benefitLabel: '2×1 Prato Principal',
     hoursNote: 'Serviço contínuo café até noite; confirmar horários do benefício no app.',
     priceNote: 'Consultar cardápio atualizado no app/local',
-    dayFit: 'Dia 4 (Ter 15/12) — literalmente ao lado do MALBA e da Floralis Genérica!',
+    dayFit: 'Dia 4 (Seg 14/12) — literalmente ao lado do MALBA!',
     dayOrder: 4
   },
   {
@@ -1399,8 +1406,8 @@ const DUO_GOURMET = [
     benefitType: '2x1', benefitLabel: '2×1 Prato Principal / Pizza',
     hoursNote: 'Selecionar a filial Barrio Norte / Uriburu no app antes de usar.',
     priceNote: 'Consultar cardápio atualizado no app/local',
-    dayFit: 'Dia 3 (Seg 14/12) Recoleta/El Ateneo ou Dia 4 (Ter 15/12)',
-    dayOrder: 3
+    dayFit: 'Dia 4 (Seg 14/12) Recoleta/Cemitério ou Dia 5 (Ter 15/12) MNBA',
+    dayOrder: 4
   },
   {
     name: 'Muyè - Cocina & Café', barrio: 'Recoleta', address: 'Ayacucho 1563, Recoleta',
@@ -1408,8 +1415,8 @@ const DUO_GOURMET = [
     benefitType: '2x1', benefitLabel: '2×1 Prato Principal',
     hoursNote: 'Costuma abrir no almoço (~12h–15h) e jantar (~19h30–23h30). Confirmar no app.',
     priceNote: 'Consultar cardápio atualizado no app/local',
-    dayFit: 'Dia 3 (Seg 14/12) — bem perto do Cemitério da Recoleta e Centro Cultural Recoleta!',
-    dayOrder: 3
+    dayFit: 'Dia 4 (Seg 14/12) ou Dia 5 (Ter 15/12) — colado no Cemitério Recoleta e MNBA!',
+    dayOrder: 4
   },
   {
     name: 'Los Maestros Pizza (Recoleta / Paraná)', barrio: 'Recoleta', address: 'Paraná 1249, Recoleta',
@@ -1417,8 +1424,8 @@ const DUO_GOURMET = [
     benefitType: '2x1', benefitLabel: '2×1 Prato Principal / Pizza',
     hoursNote: 'Perto da Av. Santa Fe e El Ateneo; confirmar filial no app.',
     priceNote: 'Consultar cardápio atualizado no app/local',
-    dayFit: 'Dia 3 (Seg 14/12) perto de Palacio de Aguas / El Ateneo',
-    dayOrder: 3
+    dayFit: 'Dia 4 (Seg 14/12) perto do Palacio de Aguas / El Ateneo',
+    dayOrder: 4
   },
   {
     name: 'What The Burger', barrio: 'Belgrano', address: 'Ciudad de la Paz 2322, Belgrano',
@@ -1426,7 +1433,7 @@ const DUO_GOURMET = [
     benefitType: '2x1', benefitLabel: '2×1 Prato Principal',
     hoursNote: 'Confirmar dias/turnos ativos no app antes de ir.',
     priceNote: 'Consultar cardápio atualizado no app/local',
-    dayFit: 'Dia 8 (Sex 18/12) — colado no Bairro Chinês & Subte Linha D (Juramento)!',
+    dayFit: 'Dia 8 (Sex 18/12) — na área de Belgrano / Metrô Juramento',
     dayOrder: 8
   },
   {
@@ -1444,7 +1451,7 @@ const DUO_GOURMET = [
     benefitType: '2x1', benefitLabel: '2×1 Prato Principal',
     hoursNote: 'Tradicionalmente focado no almoço Seg–Sex (12h–16h); confirmar janelas no app.',
     priceNote: 'Consultar cardápio atualizado no app/local',
-    dayFit: 'Dia 6 (Qua 16/12) — excelente opção para almoço no Centro / Puerto Madero!',
+    dayFit: 'Dia 6 (Qua 16/12) — boa opção em Puerto Madero!',
     dayOrder: 6
   },
   {
@@ -1453,7 +1460,7 @@ const DUO_GOURMET = [
     benefitType: '2x1', benefitLabel: '2×1 Prato Principal ou Café',
     hoursNote: 'Confirmar dias/horários desta filial no app Duo Gourmet.',
     priceNote: 'Ref. s/ desc.: ARS 20.000–35.000/pessoa (~R$ 70–123)',
-    dayFit: 'Dia 6 (Qua 16/12) Puerto Madero ou Dia 7 (Qui 17/12) voltando de Colonia!',
+    dayFit: 'Dia 6 (Qua 16/12) Puerto Madero (pôr do sol ~20h) ou Dia 7 (Qui 17/12) voltando de Colonia!',
     dayOrder: 6
   },
   {
@@ -1499,16 +1506,24 @@ function enrichDuoItems() {
 
 function renderDuoGourmet() {
   const allEnriched = enrichDuoItems();
-  const near1km = allEnriched.filter(x => x.streetKm <= 1.0 && x.benefitType === '2x1').length;
+  const under15All = allEnriched.filter(x => x.walkMin <= 15);
+  const under15Rest = under15All.filter(x => x.benefitType === '2x1').length;
+  const under15Exp = under15All.filter(x => x.benefitType === '15off').length;
+  const near1km = allEnriched.filter(x => x.streetKm <= 1.1 && x.benefitType === '2x1').length;
   const walkPalermo = allEnriched.filter(x => x.walkOk).length;
   const twoForOneCount = allEnriched.filter(x => x.benefitType === '2x1').length;
   const expCount = allEnriched.filter(x => x.benefitType === '15off').length;
 
+  const introEl = document.getElementById('duo-intro-count');
+  if (introEl) {
+    introEl.textContent = `${under15All.length} parceiros (${under15Rest} restaurantes 2×1 + ${under15Exp} experiência) ficam até ~15 minutos a pé de casa`;
+  }
+
   document.getElementById('duo-kpis').innerHTML = [
     { label: 'Parceiros Mapeados', val: `${allEnriched.length} locais`, sub: `${twoForOneCount} restaurantes 2×1 · ${expCount} experiências` },
-    { label: 'A pé fácil (≤ 1 km)', val: `${near1km} restaurantes 2×1`, sub: 'Entre 5 e 13 min andando de Gurruchaga 2440' },
+    { label: 'A pé fácil (≤ 1,1 km)', val: `${near1km} restaurantes 2×1`, sub: 'Entre 7 e 15 min andando de Gurruchaga 2440' },
     { label: 'Andando por Palermo (≤ 2,3 km)', val: `${walkPalermo} opções`, sub: 'Zero Uber necessário saindo do apê' },
-    { label: 'Melhor encaixe fora de Palermo', val: 'Recoleta, Belgrano e Madero', sub: 'Combinam com Dias 3, 4, 6 e 8' }
+    { label: 'Melhor encaixe fora de Palermo', val: 'Recoleta, Belgrano e Madero', sub: 'Combinam com Dias 4, 5, 6 e 8' }
   ].map(k => `
     <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-0.5">
       <div class="text-xs text-[var(--muted-foreground)]">${k.label}</div>
@@ -1519,7 +1534,7 @@ function renderDuoGourmet() {
 
   const filters = [
     { id: 'all', label: `Todos (${allEnriched.length})` },
-    { id: 'walk1', label: '🚶 Até 1 km (~13 min a pé)' },
+    { id: 'walk1', label: '🚶 Até 1,1 km (~15 min a pé)' },
     { id: 'palermo', label: '📍 Todo Palermo a pé (≤ 2,3 km)' },
     { id: 'metro', label: '🚇 Recoleta, Madero & Outros' },
     { id: 'parrilla', label: '🥩 Parrilla / Carnes' },
@@ -1534,7 +1549,7 @@ function renderDuoGourmet() {
 
   const q = (state.duoQuery || '').trim().toLowerCase();
   let list = allEnriched.filter(item => {
-    if (state.duoFilter === 'walk1' && item.streetKm > 1.0) return false;
+    if (state.duoFilter === 'walk1' && item.streetKm > 1.1) return false;
     if (state.duoFilter === 'palermo' && !item.walkOk) return false;
     if (state.duoFilter === 'metro' && (item.walkOk || item.cat === 'exp')) return false;
     if (state.duoFilter === 'parrilla' && item.cat !== 'parrilla') return false;
